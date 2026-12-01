@@ -11,27 +11,27 @@ export default function Home() {
 
       <main className="flex-1 flex flex-col">
         {/* 2. Welcome / Hero Section */}
-        <section id="home" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-br from-[#F4F7EC] via-[#F8FAFC] to-[#EBF5FD] border-b border-slate-200">
+        <section id="home" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-br from-[#FFF5EC] via-[#F8FAFC] to-[#EBF5FD]/60 border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             <div className="max-w-4xl mx-auto text-center">
               {/* Institution & Platform Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#D4DFBC] text-[#556830] shadow-sm text-xs sm:text-sm font-semibold tracking-wide mb-6">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#EA7C2B] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#FAD1B0] text-[#E37D38] shadow-sm text-xs sm:text-sm font-semibold tracking-wide mb-6">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#F2995A] animate-pulse" />
                 <span>Central Academic Gateway • Unified Platform</span>
               </div>
 
               {/* Welcoming Heading & Platform Name */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#556830] tracking-tight leading-tight sm:leading-tight mb-4">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight sm:leading-tight mb-4">
                 Integrated Faculty-Based Learning and Training Management System
               </h1>
 
               {/* Enhanced Subtitle */}
-              <p className="text-lg sm:text-2xl font-semibold text-[#4B97DB] tracking-normal mb-6">
+              <p className="text-lg sm:text-2xl font-semibold text-[#E37D38] tracking-normal mb-6">
                 An Enhanced E-Learning and Academic Support Platform
               </p>
 
-              {/* Olive Green / Orange / Baby Blue Divider Accent */}
-              <div className="w-28 h-1.5 bg-gradient-to-r from-[#667B3A] via-[#EA7C2B] to-[#74B9F0] mx-auto rounded-full mb-8 shadow-sm" />
+              {/* Soft Peach / Olive Green / Baby Blue Divider Accent */}
+              <div className="w-28 h-1.5 bg-gradient-to-r from-[#F2995A] via-[#667B3A] to-[#5BA4E5] mx-auto rounded-full mb-8 shadow-sm" />
 
               {/* Brief Introduction Explaining the Unified Platform */}
               <p className="text-base sm:text-lg text-[#1F2937]/80 leading-relaxed max-w-3xl mx-auto mb-10">
@@ -45,7 +45,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
                   href="#applications"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#667B3A] hover:bg-[#5B6E33] active:bg-[#52642D] shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#EA7C2B] focus:ring-offset-2"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#F2995A] hover:bg-[#E37D38] active:bg-[#D46E2A] shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#FAD1B0] focus:ring-offset-2"
                 >
                   <span>Select Application</span>
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -54,7 +54,7 @@ export default function Home() {
                 </a>
                 <a
                   href="#about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#3E8AD1] bg-[#EBF5FD] hover:bg-[#DCEEFB] border border-[#BFE0FA] shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#74B9F0]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#E37D38] bg-[#FFF5EC] hover:bg-[#FFE9D6] border border-[#FAD1B0] shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#F2995A]"
                 >
                   <span>About Platform</span>
                 </a>
@@ -68,13 +68,13 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             {/* Section Heading & Orientation */}
             <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-              <span className="text-xs uppercase tracking-widest text-[#EA7C2B] font-bold block mb-2">
+              <span className="text-xs uppercase tracking-widest text-[#F2995A] font-bold block mb-2">
                 Available Modules
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#556830] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                 Select an Application to Continue
               </h2>
-              <div className="w-20 h-1 bg-gradient-to-r from-[#667B3A] via-[#EA7C2B] to-[#74B9F0] mx-auto my-3 rounded-full" />
+              <div className="w-20 h-1 bg-gradient-to-r from-[#F2995A] via-[#667B3A] to-[#5BA4E5] mx-auto my-3 rounded-full" />
               <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto">
                 Choose the appropriate portal below to access student-faculty academic support or professional training services.
               </p>

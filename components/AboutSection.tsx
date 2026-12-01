@@ -6,14 +6,14 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F7EC] border border-[#D4DFBC] text-[#556830] text-xs font-semibold tracking-wider uppercase mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#EA7C2B]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF5EC] border border-[#FAD1B0] text-[#E37D38] text-xs font-semibold tracking-wider uppercase mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#F2995A]" />
             Unified Institutional Architecture
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#556830] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             About the Unified Academic Platform
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#667B3A] via-[#EA7C2B] to-[#74B9F0] mx-auto my-4 rounded-full" />
+          <div className="w-20 h-1 bg-gradient-to-r from-[#F2995A] via-[#667B3A] to-[#5BA4E5] mx-auto my-4 rounded-full" />
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             The platform brings academic support and faculty training management applications
             together in one accessible environment, harmonizing learning assistance, faculty
@@ -53,14 +53,14 @@ export default function AboutSection() {
             </p>
           </div>
 
-          {/* Pillar 3 — Warm Orange */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm hover:border-orange-300 transition-all duration-200">
-            <div className="w-12 h-12 rounded-xl bg-[#EA7C2B] text-white flex items-center justify-center font-bold text-lg mb-5 shadow-sm">
+          {/* Pillar 3 — Soft Peach / Apricot */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm hover:border-[#FAD1B0] transition-all duration-200">
+            <div className="w-12 h-12 rounded-xl bg-[#F2995A] text-white flex items-center justify-center font-bold text-lg mb-5 shadow-sm">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
-            <h3 className="text-lg font-bold text-[#C25E16] mb-2">
+            <h3 className="text-lg font-bold text-[#E37D38] mb-2">
               Unified Mother Dashboard
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -70,7 +70,7 @@ export default function AboutSection() {
         </div>
 
         {/* Institutional Statement Box */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#52642D] via-[#667B3A] to-[#5BA4E5] text-white border-l-4 border-[#EA7C2B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md">
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#E37D38] via-[#F2995A] to-[#F7AE72] text-white border-l-4 border-[#FFF3D6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md">
           <div className="space-y-1">
             <span className="text-xs uppercase tracking-widest text-amber-200 font-semibold">
               Institutional Objective

@@ -25,10 +25,10 @@ export default function FeaturedFacultySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#D4A72C] block mb-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#EA7C2B] block mb-2">
               Faculty Mentors
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14532D]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#556830]">
               Featured Faculty Mentors
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -37,7 +37,7 @@ export default function FeaturedFacultySection() {
           </div>
           <Link
             href="/facultylink/faculty"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#14532D] hover:text-[#166534] underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#3E8AD1] hover:text-[#5BA4E5] underline underline-offset-4"
           >
             <span>
               View Full Directory ({approvedFaculty.length} Mentor
