@@ -97,17 +97,23 @@ export default function UserManagementPage() {
 
                       {/* ACTION Column */}
                       <td className="py-4 px-6 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleStatus(user.id)}
-                          className={`px-4 py-1.5 rounded-xl text-xs font-semibold border transition shadow-2xs ${
-                            isActive
-                              ? "bg-white border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300"
-                              : "bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300"
-                          }`}
-                        >
-                          {isActive ? "Deactivate" : "Activate"}
-                        </button>
+                        {user.role === "admin" ? (
+                          <span className="inline-block px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 text-gray-500 border border-gray-200">
+                            Protected
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleStatus(user.id)}
+                            className={`cursor-pointer px-4 py-1.5 rounded-xl text-xs font-semibold border transition shadow-2xs ${
+                              isActive
+                                ? "bg-white border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300"
+                                : "bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300"
+                            }`}
+                          >
+                            {isActive ? "Deactivate" : "Activate"}
+                          </button>
+                        )}
                       </td>
                     </tr>
                   );

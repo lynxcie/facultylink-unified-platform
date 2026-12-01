@@ -133,6 +133,24 @@ export async function POST(request: Request) {
       );
     }
 
+    // Verify the student has completed a consultation with this faculty member
+    const [completedCheck] = await pool.query<RowDataPacket[]>(
+      `SELECT id FROM consultation_requests
+       WHERE student_id = ? AND faculty_id = ? AND status = 'Completed'
+       LIMIT 1`,
+      [studentId, assessment.faculty_id]
+    );
+    if (completedCheck.length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "You can only take this assessment after completing a consultation with this faculty member.",
+        },
+        { status: 403 }
+      );
+    }
+
     let questions: { correctAnswer: number }[] = [];
     try {
       questions = JSON.parse(assessment.questions);

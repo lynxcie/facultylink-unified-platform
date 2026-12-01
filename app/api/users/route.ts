@@ -117,8 +117,21 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, message: "No fields to update." }, { status: 400 });
     }
 
-    values.push(id);
     const pool = await getPool();
+    if (body.status === "Deactivated") {
+      const [targetRows] = await pool.query<(RowDataPacket & { role: string })[]>(
+        "SELECT role FROM users WHERE id = ? LIMIT 1",
+        [id]
+      );
+      if (targetRows[0]?.role === "admin") {
+        return NextResponse.json(
+          { success: false, message: "Administrator accounts cannot be deactivated." },
+          { status: 400 }
+        );
+      }
+    }
+
+    values.push(id);
     await pool.query(`UPDATE users SET ${updates.join(", ")} WHERE id = ?`, values);
 
     return NextResponse.json({ success: true, id });

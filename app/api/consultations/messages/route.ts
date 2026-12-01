@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { getPool, isDbConfigured } from "@/lib/db";
+import { isSlotInPast } from "@/lib/bookingTime";
 import type { RowDataPacket } from "mysql2";
 
 export interface LiveChatMessage {
@@ -38,6 +39,8 @@ interface ReqRow extends RowDataPacket {
   faculty_id: string;
   faculty_name: string;
   department: string;
+  slot_date: string;
+  end_time: string;
   description: string | null;
   created_at: Date | string;
 }
@@ -56,7 +59,11 @@ interface MsgRow extends RowDataPacket {
 function formatTime(val: Date | string): string {
   const dt = val instanceof Date ? val : new Date(val);
   if (Number.isNaN(dt.getTime())) return String(val);
-  return dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return dt.toLocaleTimeString("en-US", {
+    timeZone: "Asia/Manila",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 export async function GET(request: Request) {
@@ -96,11 +103,16 @@ export async function GET(request: Request) {
           [studentId]
         );
 
-    if (reqRows.length === 0) {
+    // Filter out any Approved consultation whose scheduled end time has already passed
+    const activeReqRows = reqRows.filter(
+      (r) => !(r.status === "Approved" && isSlotInPast(r.slot_date, r.end_time))
+    );
+
+    if (activeReqRows.length === 0) {
       return NextResponse.json({ success: true, conversations: [], totalUnread: 0 });
     }
 
-    const requestIds = reqRows.map((r) => r.id);
+    const requestIds = activeReqRows.map((r) => r.id);
     const placeholders = requestIds.map(() => "?").join(",");
     const [msgRows] = await pool.query<MsgRow[]>(
       `SELECT * FROM consultation_messages WHERE request_id IN (${placeholders}) ORDER BY created_at ASC`,
@@ -131,7 +143,7 @@ export async function GET(request: Request) {
     }
 
     let totalUnread = 0;
-    const conversations: LiveConversation[] = reqRows.map((r) => {
+    const conversations: LiveConversation[] = activeReqRows.map((r) => {
       const msgs = msgsByReq.get(r.id) || [];
       const last = msgs[msgs.length - 1];
       const unreadCount = unreadByReq.get(r.id) || 0;
@@ -188,12 +200,25 @@ export async function POST(request: Request) {
 
     const pool = await getPool();
     const [reqCheck] = await pool.query<ReqRow[]>(
-      "SELECT status FROM consultation_requests WHERE id = ? LIMIT 1",
+      "SELECT status, student_id, faculty_id, slot_date, end_time FROM consultation_requests WHERE id = ? LIMIT 1",
       [requestId]
     );
+    const reqRow = reqCheck[0];
+    if (!reqRow) {
+      return NextResponse.json(
+        { success: false, message: "Consultation request not found." },
+        { status: 404 }
+      );
+    }
+    if (reqRow.student_id !== senderId && reqRow.faculty_id !== senderId) {
+      return NextResponse.json(
+        { success: false, message: "You are not a participant in this consultation." },
+        { status: 403 }
+      );
+    }
     if (
-      reqCheck.length > 0 &&
-      !["Pending", "Approved", "Alternative Time Proposed"].includes(reqCheck[0].status)
+      !["Pending", "Approved", "Alternative Time Proposed"].includes(reqRow.status) ||
+      (reqRow.status === "Approved" && isSlotInPast(reqRow.slot_date, reqRow.end_time))
     ) {
       return NextResponse.json(
         { success: false, message: "This consultation transaction is already closed." },

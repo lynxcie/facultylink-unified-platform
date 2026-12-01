@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { getPool, isDbConfigured } from "@/lib/db";
-import type { RowDataPacket } from "mysql2";
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
 export interface DbAssessmentQuestion {
   id: string;
@@ -185,8 +185,13 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ success: false, message: "Missing id or facultyId." }, { status: 400 });
     }
     const pool = await getPool();
-    await pool.query("DELETE FROM learning_assessments WHERE id = ? AND faculty_id = ?", [id, facultyId]);
-    await pool.query("DELETE FROM assessment_attempts WHERE assessment_id = ?", [id]);
+    const [delResult] = await pool.query<ResultSetHeader>(
+      "DELETE FROM learning_assessments WHERE id = ? AND faculty_id = ?",
+      [id, facultyId]
+    );
+    if (delResult.affectedRows > 0) {
+      await pool.query("DELETE FROM assessment_attempts WHERE assessment_id = ?", [id]);
+    }
     return NextResponse.json({ success: true });
   } catch (error) {
     return fail(error);

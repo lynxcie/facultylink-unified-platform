@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPool, isDbConfigured } from "@/lib/db";
 import { generateSalt, hashPassword } from "@/lib/cryptoSecurity";
+import type { RowDataPacket } from "mysql2";
 
 export async function PATCH(request: Request) {
   if (!isDbConfigured()) {
@@ -66,26 +67,43 @@ export async function PATCH(request: Request) {
       values.push(hash, salt);
     }
 
-    const pool = await getPool();
-    if (id) {
-      values.push(id);
-      await pool.query(`UPDATE users SET ${updates.join(", ")} WHERE id = ?`, values);
-
-      // Keep denormalized display names in sync across all related tables
-      await Promise.all([
-        pool.query("UPDATE faculty_slots SET faculty_name = ? WHERE faculty_id = ?", [name, id]),
-        pool.query("UPDATE consultation_requests SET faculty_name = ? WHERE faculty_id = ?", [name, id]),
-        pool.query("UPDATE consultation_requests SET student_name = ? WHERE student_id = ?", [name, id]),
-        pool.query("UPDATE consultation_messages SET sender_name = ? WHERE sender_id = ?", [name, id]),
-        pool.query("UPDATE learning_resources SET faculty_name = ? WHERE faculty_id = ?", [name, id]),
-        pool.query("UPDATE learning_assessments SET faculty_name = ? WHERE faculty_id = ?", [name, id]),
-        pool.query("UPDATE assessment_attempts SET faculty_name = ? WHERE faculty_id = ?", [name, id]),
-        pool.query("UPDATE assessment_attempts SET student_name = ? WHERE student_id = ?", [name, id]),
-      ]);
-    } else if (email) {
-      values.push(email);
-      await pool.query(`UPDATE users SET ${updates.join(", ")} WHERE email = ?`, values);
+    if (!id && !email) {
+      return NextResponse.json(
+        { success: false, message: "Missing user identifier (id or email)." },
+        { status: 400 }
+      );
     }
+
+    const pool = await getPool();
+    let resolvedId = id;
+    if (!resolvedId && email) {
+      const [found] = await pool.query<(RowDataPacket & { id: string })[]>(
+        "SELECT id FROM users WHERE email = ? LIMIT 1",
+        [email]
+      );
+      resolvedId = found[0]?.id || "";
+    }
+    if (!resolvedId) {
+      return NextResponse.json(
+        { success: false, message: "User account not found." },
+        { status: 404 }
+      );
+    }
+
+    values.push(resolvedId);
+    await pool.query(`UPDATE users SET ${updates.join(", ")} WHERE id = ?`, values);
+
+    // Keep denormalized display names in sync across all related tables
+    await Promise.all([
+      pool.query("UPDATE faculty_slots SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
+      pool.query("UPDATE consultation_requests SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
+      pool.query("UPDATE consultation_requests SET student_name = ? WHERE student_id = ?", [name, resolvedId]),
+      pool.query("UPDATE consultation_messages SET sender_name = ? WHERE sender_id = ?", [name, resolvedId]),
+      pool.query("UPDATE learning_resources SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
+      pool.query("UPDATE learning_assessments SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
+      pool.query("UPDATE assessment_attempts SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
+      pool.query("UPDATE assessment_attempts SET student_name = ? WHERE student_id = ?", [name, resolvedId]),
+    ]);
 
     return NextResponse.json({
       success: true,

@@ -1,13 +1,22 @@
 /**
  * Shared date & time helpers for consultation slots and booking validation.
- * Works identically on both browser and Node.js server.
+ * Anchored to Asia/Manila (UTC+8, CHMSU Philippines) so browser and Vercel UTC servers
+ * always agree on "today" and whether a consultation slot is in the past.
  */
 
+const CAMPUS_TZ = "Asia/Manila";
+const CAMPUS_OFFSET = "+08:00";
+
 export function getTodayDateString(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: CAMPUS_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === "year")?.value || "2026";
+  const m = parts.find((p) => p.type === "month")?.value || "01";
+  const d = parts.find((p) => p.type === "day")?.value || "01";
   return `${y}-${m}-${d}`;
 }
 
@@ -51,8 +60,9 @@ export function formatTime12h(hhmm: string): string {
 export function formatSlotDateDisplay(ymd: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd.trim());
   if (!m) return ymd;
-  const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const dt = new Date(`${m[1]}-${m[2]}-${m[3]}T12:00:00${CAMPUS_OFFSET}`);
   return dt.toLocaleDateString("en-US", {
+    timeZone: CAMPUS_TZ,
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -60,13 +70,12 @@ export function formatSlotDateDisplay(ymd: string): string {
   });
 }
 
-/** Returns true if the given YYYY-MM-DD + startTime is in the past (<= now). */
+/** Returns true if the given YYYY-MM-DD + startTime (Asia/Manila UTC+8) is in the past (<= now). */
 export function isSlotInPast(slotDate: string, startTime: string): boolean {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(slotDate.trim());
   const normTime = to24HourTime(startTime);
   if (!m || !normTime) return false;
-  const [h, min] = normTime.split(":").map(Number);
-  const slotDt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, min, 0, 0);
+  const slotDt = new Date(`${m[1]}-${m[2]}-${m[3]}T${normTime}:00${CAMPUS_OFFSET}`);
   return slotDt.getTime() <= Date.now();
 }
 
