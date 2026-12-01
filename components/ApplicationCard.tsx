@@ -34,7 +34,7 @@ export default function ApplicationCard({
         className={`h-1.5 w-full transition-transform duration-300 group-hover:scale-x-105 origin-left ${
           isBlue
             ? "bg-gradient-to-r from-[#2563EB] to-[#EA7C2B]"
-            : "bg-gradient-to-r from-[#2B7A5B] to-[#EA7C2B]"
+            : "bg-gradient-to-r from-[#3A9670] to-[#EA7C2B]"
         }`}
       />
 
@@ -45,7 +45,7 @@ export default function ApplicationCard({
             className={`w-14 h-14 rounded-xl flex items-center justify-center border transition-colors duration-300 shadow-sm ${
               isBlue
                 ? "bg-sky-50 text-[#2563EB] border-sky-100 group-hover:bg-[#2563EB] group-hover:text-white"
-                : "bg-emerald-50 text-[#2B7A5B] border-emerald-100 group-hover:bg-[#2B7A5B] group-hover:text-white"
+                : "bg-emerald-50 text-[#3A9670] border-emerald-100 group-hover:bg-[#3A9670] group-hover:text-white"
             }`}
           >
             {icon}
@@ -54,7 +54,7 @@ export default function ApplicationCard({
             className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border tracking-wide ${
               isBlue
                 ? "bg-sky-50 text-[#2563EB] border-sky-200"
-                : "bg-emerald-50 text-[#2B7A5B] border-emerald-200"
+                : "bg-emerald-50 text-[#2E7D5E] border-emerald-200"
             }`}
           >
             {badgeText}
@@ -67,7 +67,7 @@ export default function ApplicationCard({
             className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors ${
               isBlue
                 ? "text-[#1E40AF] group-hover:text-[#2563EB]"
-                : "text-[#1E5F47] group-hover:text-[#2B7A5B]"
+                : "text-[#2D7A5B] group-hover:text-[#3A9670]"
             }`}
           >
             {title}
@@ -94,7 +94,7 @@ export default function ApplicationCard({
                   className={`flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center font-bold text-[10px] ${
                     isBlue
                       ? "bg-sky-100 text-[#2563EB]"
-                      : "bg-emerald-100 text-[#2B7A5B]"
+                      : "bg-emerald-100 text-[#2E7D5E]"
                   }`}
                 >
                   ✓
@@ -112,7 +112,7 @@ export default function ApplicationCard({
             className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white shadow-md hover:shadow-lg transition-all duration-200 group/btn focus:outline-none focus:ring-2 focus:ring-[#EA7C2B] focus:ring-offset-2 ${
               isBlue
                 ? "bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF]"
-                : "bg-[#2B7A5B] hover:bg-[#23694D] active:bg-[#1E5F47]"
+                : "bg-[#3A9670] hover:bg-[#318261] active:bg-[#2E7D5E]"
             }`}
           >
             <span>{buttonText}</span>
