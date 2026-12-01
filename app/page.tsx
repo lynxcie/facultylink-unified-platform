@@ -1,69 +1,140 @@
-import Image from "next/image";
+import Header from "@/components/Header";
+import ApplicationCard from "@/components/ApplicationCard";
+import AboutSection from "@/components/AboutSection";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#1F2937]">
+      {/* 1. Header Component */}
+      <Header />
+
+      <main className="flex-1 flex flex-col">
+        {/* 2. Welcome / Hero Section */}
+        <section id="home" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-emerald-50/50 via-[#F8FAFC] to-[#F8FAFC] border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="max-w-4xl mx-auto text-center">
+              {/* Institution & Platform Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-emerald-200 text-[#14532D] shadow-sm text-xs sm:text-sm font-semibold tracking-wide mb-6">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#D4A72C] animate-pulse" />
+                <span>Central Academic Gateway • Unified Platform</span>
+              </div>
+
+              {/* Welcoming Heading & Platform Name */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#14532D] tracking-tight leading-tight sm:leading-tight mb-4">
+                Integrated Faculty-Based Learning and Training Management System
+              </h1>
+
+              {/* Enhanced Subtitle */}
+              <p className="text-lg sm:text-2xl font-semibold text-[#166534] tracking-normal mb-6">
+                An Enhanced E-Learning and Academic Support Platform
+              </p>
+
+              {/* Gold Divider Accent */}
+              <div className="w-24 h-1.5 bg-[#D4A72C] mx-auto rounded-full mb-8 shadow-sm" />
+
+              {/* Brief Introduction Explaining the Unified Platform */}
+              <p className="text-base sm:text-lg text-[#1F2937]/80 leading-relaxed max-w-3xl mx-auto mb-10">
+                Welcome to the central landing dashboard. This unified platform integrates two dedicated university applications—
+                <strong className="text-[#14532D] font-bold"> FacultyLink </strong> and
+                <strong className="text-[#14532D] font-bold"> TrainME 2.0 </strong>—into
+                one streamlined, accessible digital environment designed to advance academic consultation, instructional resource sharing, and faculty professional development.
+              </p>
+
+              {/* Call-to-Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href="#applications"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#14532D] hover:bg-[#166534] active:bg-[#0f3d21] shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#D4A72C] focus:ring-offset-2"
+                >
+                  <span>Select Application</span>
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </a>
+                <a
+                  href="#about"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#14532D] bg-white hover:bg-slate-50 border border-slate-300 shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#D4A72C]"
+                >
+                  <span>About Platform</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Application Selection Section */}
+        <section id="applications" className="py-16 sm:py-24 bg-[#F8FAFC] scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8">
+            {/* Section Heading & Orientation */}
+            <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+              <span className="text-xs uppercase tracking-widest text-[#D4A72C] font-bold block mb-2">
+                Available Modules
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14532D] tracking-tight">
+                Select an Application to Continue
+              </h2>
+              <div className="w-16 h-1 bg-[#D4A72C] mx-auto my-3 rounded-full" />
+              <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto">
+                Choose the appropriate portal below to access student-faculty academic support or professional training services.
+              </p>
+            </div>
+
+            {/* Application Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+              {/* CARD 1: FACULTYLINK */}
+              <ApplicationCard
+                id="facultylink"
+                title="FACULTYLINK"
+                tagline="Academic Support & Mentorship Platform"
+                badgeText="Academic Support Portal"
+                description="An academic support platform that connects students with faculty members for consultations, learning resources, and academic assistance."
+                href="/facultylink"
+                buttonText="Open FacultyLink"
+                highlights={[
+                  "Student-Faculty Consultation Scheduling",
+                  "Academic Resource & Learning Material Repository",
+                  "Course Inquiry & Advisory Assistance",
+                ]}
+                icon={
+                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14v7" />
+                  </svg>
+                }
+              />
+
+              {/* CARD 2: TRAINME 2.0 */}
+              <ApplicationCard
+                id="trainme"
+                title="TRAINME 2.0"
+                tagline="Training Needs Analysis & Management Platform"
+                badgeText="Training & Development Portal"
+                description="A training needs analysis, recommendation, and management platform that connects clients with trainers and training opportunities."
+                href="/trainme"
+                buttonText="Open TrainME 2.0"
+                highlights={[
+                  "Comprehensive Training Needs Analysis (TNA)",
+                  "Data-Driven Training Recommendations",
+                  "Facilitator Directory & Opportunity Management",
+                ]}
+                icon={
+                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                }
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 4. About Section */}
+        <AboutSection />
       </main>
+
+      {/* 5. Footer Component */}
+      <Footer />
     </div>
   );
 }
