@@ -11,33 +11,33 @@ export default function Home() {
 
       <main className="flex-1 flex flex-col">
         {/* 2. Welcome / Hero Section */}
-        <section id="home" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-br from-emerald-50/80 via-[#F8FAFC] to-sky-50/60 border-b border-slate-200">
+        <section id="home" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-br from-[#F4F7EC] via-[#F8FAFC] to-[#EBF5FD] border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             <div className="max-w-4xl mx-auto text-center">
               {/* Institution & Platform Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-emerald-200 text-[#2E7D5E] shadow-sm text-xs sm:text-sm font-semibold tracking-wide mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#D4DFBC] text-[#556830] shadow-sm text-xs sm:text-sm font-semibold tracking-wide mb-6">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#EA7C2B] animate-pulse" />
                 <span>Central Academic Gateway • Unified Platform</span>
               </div>
 
               {/* Welcoming Heading & Platform Name */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#2D7A5B] tracking-tight leading-tight sm:leading-tight mb-4">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#556830] tracking-tight leading-tight sm:leading-tight mb-4">
                 Integrated Faculty-Based Learning and Training Management System
               </h1>
 
               {/* Enhanced Subtitle */}
-              <p className="text-lg sm:text-2xl font-semibold text-[#2563EB] tracking-normal mb-6">
+              <p className="text-lg sm:text-2xl font-semibold text-[#4B97DB] tracking-normal mb-6">
                 An Enhanced E-Learning and Academic Support Platform
               </p>
 
-              {/* Soft Green / Orange / Blue Divider Accent */}
-              <div className="w-28 h-1.5 bg-gradient-to-r from-[#3A9670] via-[#EA7C2B] to-[#3B82F6] mx-auto rounded-full mb-8 shadow-sm" />
+              {/* Olive Green / Orange / Baby Blue Divider Accent */}
+              <div className="w-28 h-1.5 bg-gradient-to-r from-[#667B3A] via-[#EA7C2B] to-[#74B9F0] mx-auto rounded-full mb-8 shadow-sm" />
 
               {/* Brief Introduction Explaining the Unified Platform */}
               <p className="text-base sm:text-lg text-[#1F2937]/80 leading-relaxed max-w-3xl mx-auto mb-10">
                 Welcome to the central landing dashboard. This unified platform integrates two dedicated university applications—
-                <strong className="text-[#2E7D5E] font-bold"> FacultyLink </strong> and
-                <strong className="text-[#2563EB] font-bold"> TrainME 2.0 </strong>—into
+                <strong className="text-[#556830] font-bold"> FacultyLink </strong> and
+                <strong className="text-[#3E8AD1] font-bold"> TrainME 2.0 </strong>—into
                 one streamlined, accessible digital environment designed to advance academic consultation, instructional resource sharing, and faculty professional development.
               </p>
 
@@ -45,7 +45,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
                   href="#applications"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#3A9670] hover:bg-[#318261] active:bg-[#2E7D5E] shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#EA7C2B] focus:ring-offset-2"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#667B3A] hover:bg-[#5B6E33] active:bg-[#52642D] shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#EA7C2B] focus:ring-offset-2"
                 >
                   <span>Select Application</span>
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -54,7 +54,7 @@ export default function Home() {
                 </a>
                 <a
                   href="#about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#2563EB] bg-white hover:bg-sky-50 border border-sky-200 shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#3E8AD1] bg-[#EBF5FD] hover:bg-[#DCEEFB] border border-[#BFE0FA] shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#74B9F0]"
                 >
                   <span>About Platform</span>
                 </a>
@@ -71,10 +71,10 @@ export default function Home() {
               <span className="text-xs uppercase tracking-widest text-[#EA7C2B] font-bold block mb-2">
                 Available Modules
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2D7A5B] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#556830] tracking-tight">
                 Select an Application to Continue
               </h2>
-              <div className="w-20 h-1 bg-gradient-to-r from-[#3A9670] via-[#EA7C2B] to-[#3B82F6] mx-auto my-3 rounded-full" />
+              <div className="w-20 h-1 bg-gradient-to-r from-[#667B3A] via-[#EA7C2B] to-[#74B9F0] mx-auto my-3 rounded-full" />
               <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto">
                 Choose the appropriate portal below to access student-faculty academic support or professional training services.
               </p>

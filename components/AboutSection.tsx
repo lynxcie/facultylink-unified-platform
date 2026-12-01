@@ -6,14 +6,14 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[#2E7D5E] text-xs font-semibold tracking-wider uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F7EC] border border-[#D4DFBC] text-[#556830] text-xs font-semibold tracking-wider uppercase mb-4">
             <span className="w-2 h-2 rounded-full bg-[#EA7C2B]" />
             Unified Institutional Architecture
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2D7A5B] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#556830] tracking-tight">
             About the Unified Academic Platform
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#3A9670] via-[#EA7C2B] to-[#3B82F6] mx-auto my-4 rounded-full" />
+          <div className="w-20 h-1 bg-gradient-to-r from-[#667B3A] via-[#EA7C2B] to-[#74B9F0] mx-auto my-4 rounded-full" />
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             The platform brings academic support and faculty training management applications
             together in one accessible environment, harmonizing learning assistance, faculty
@@ -23,14 +23,14 @@ export default function AboutSection() {
 
         {/* 3 Pillars / Feature Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {/* Pillar 1 — Soft Green */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm hover:border-emerald-300 transition-all duration-200">
-            <div className="w-12 h-12 rounded-xl bg-[#3A9670] text-white flex items-center justify-center font-bold text-lg mb-5 shadow-sm">
+          {/* Pillar 1 — Olive Green */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm hover:border-[#B9CA96] transition-all duration-200">
+            <div className="w-12 h-12 rounded-xl bg-[#667B3A] text-white flex items-center justify-center font-bold text-lg mb-5 shadow-sm">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
-            <h3 className="text-lg font-bold text-[#2D7A5B] mb-2">
+            <h3 className="text-lg font-bold text-[#52642D] mb-2">
               Integrated Academic Support
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -38,14 +38,14 @@ export default function AboutSection() {
             </p>
           </div>
 
-          {/* Pillar 2 — Soft Blue */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm hover:border-sky-300 transition-all duration-200">
-            <div className="w-12 h-12 rounded-xl bg-[#2563EB] text-white flex items-center justify-center font-bold text-lg mb-5 shadow-sm">
+          {/* Pillar 2 — Baby Blue */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm hover:border-[#A8D4F7] transition-all duration-200">
+            <div className="w-12 h-12 rounded-xl bg-[#5BA4E5] text-white flex items-center justify-center font-bold text-lg mb-5 shadow-sm">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
               </svg>
             </div>
-            <h3 className="text-lg font-bold text-[#1E40AF] mb-2">
+            <h3 className="text-lg font-bold text-[#3E8AD1] mb-2">
               Faculty Training & Needs Analysis
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -70,7 +70,7 @@ export default function AboutSection() {
         </div>
 
         {/* Institutional Statement Box */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#2E7D5E] via-[#3A9670] to-[#2563EB] text-white border-l-4 border-[#EA7C2B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md">
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#52642D] via-[#667B3A] to-[#5BA4E5] text-white border-l-4 border-[#EA7C2B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md">
           <div className="space-y-1">
             <span className="text-xs uppercase tracking-widest text-amber-200 font-semibold">
               Institutional Objective

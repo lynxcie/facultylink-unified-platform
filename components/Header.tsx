@@ -8,9 +8,9 @@ export default function Header() {
   const [showNotifications, setShowNotifications] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#3A9670] text-white shadow-md border-b-2 border-[#EA7C2B]">
+    <header className="sticky top-0 z-50 w-full bg-[#667B3A] text-white shadow-md border-b-2 border-[#EA7C2B]">
       {/* Top Text-based University Identity Bar */}
-      <div className="w-full bg-[#2E7D5E] border-b border-white/10 text-xs py-1.5 px-4 sm:px-8">
+      <div className="w-full bg-[#52642D] border-b border-white/10 text-xs py-1.5 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-emerald-50/90">
           <div className="flex items-center gap-2 tracking-wide font-medium">
             <span className="inline-block w-2 h-2 rounded-full bg-[#EA7C2B]" aria-hidden="true" />
@@ -92,7 +92,7 @@ export default function Header() {
                 />
               </svg>
               {/* Unread indicator */}
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#EA7C2B] rounded-full ring-2 ring-[#3A9670]" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#EA7C2B] rounded-full ring-2 ring-[#667B3A]" />
             </button>
 
             {/* Notifications Dropdown */}
@@ -102,20 +102,20 @@ export default function Header() {
                   <span className="font-semibold text-xs tracking-wider uppercase text-slate-500">
                     System Announcements
                   </span>
-                  <span className="text-[11px] bg-sky-50 text-[#2563EB] border border-sky-200 font-semibold px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] bg-[#EBF5FD] text-[#3E8AD1] border border-[#C5E2FA] font-semibold px-2 py-0.5 rounded-full">
                     2 New
                   </span>
                 </div>
                 <div className="divide-y divide-slate-100 text-sm">
                   <div className="px-4 py-2.5 hover:bg-slate-50 transition-colors">
-                    <p className="font-medium text-xs text-[#2D7A5B]">Unified Portal Initial Launch</p>
+                    <p className="font-medium text-xs text-[#556830]">Unified Portal Initial Launch</p>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Mother Dashboard connecting FacultyLink and TrainME 2.0 is online.
                     </p>
                     <span className="text-[10px] text-slate-400 mt-1 block">Just now</span>
                   </div>
                   <div className="px-4 py-2.5 hover:bg-slate-50 transition-colors">
-                    <p className="font-medium text-xs text-[#2D7A5B]">Consultation Schedules</p>
+                    <p className="font-medium text-xs text-[#556830]">Consultation Schedules</p>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Faculty office consultation hours updated for the semester.
                     </p>
@@ -128,7 +128,7 @@ export default function Header() {
 
           {/* User Profile Pill */}
           <div className="flex items-center gap-2.5 pl-2 border-l border-white/20">
-            <div className="w-8 h-8 rounded-full bg-white text-[#2D7A5B] font-bold text-xs flex items-center justify-center border-2 border-[#EA7C2B] shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-white text-[#556830] font-bold text-xs flex items-center justify-center border-2 border-[#EA7C2B] shadow-sm">
               AU
             </div>
             <div className="text-left hidden lg:block">
@@ -165,7 +165,7 @@ export default function Header() {
                 d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
               />
             </svg>
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#EA7C2B] rounded-full ring-2 ring-[#3A9670]" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#EA7C2B] rounded-full ring-2 ring-[#667B3A]" />
           </button>
 
           {/* Hamburger Menu Icon */}
@@ -190,7 +190,7 @@ export default function Header() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#2E7D5E] border-t border-white/10 px-4 py-4 space-y-2">
+        <div className="md:hidden bg-[#52642D] border-t border-white/10 px-4 py-4 space-y-2">
           <Link
             href="/#home"
             onClick={() => setMobileMenuOpen(false)}
@@ -214,7 +214,7 @@ export default function Header() {
           </Link>
           <div className="pt-3 border-t border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-white text-[#2D7A5B] font-bold text-xs flex items-center justify-center border border-[#EA7C2B]">
+              <div className="w-8 h-8 rounded-full bg-white text-[#556830] font-bold text-xs flex items-center justify-center border border-[#EA7C2B]">
                 AU
               </div>
               <div>
