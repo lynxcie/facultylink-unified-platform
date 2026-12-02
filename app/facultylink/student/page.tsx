@@ -110,7 +110,7 @@ export default function StudentDashboardPage() {
         {/* Top Hero Banner */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+            <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
               STUDENT DASHBOARD
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -125,7 +125,7 @@ export default function StudentDashboardPage() {
           <div>
             <Link
               href="/facultylink/student/find-faculty"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-sm font-semibold hover:bg-[#14532D] shadow-sm transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-sm font-semibold hover:bg-[#556830] shadow-sm transition"
             >
               <svg
                 className="w-4 h-4 text-emerald-300"
@@ -149,7 +149,7 @@ export default function StudentDashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: Pending */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -176,7 +176,7 @@ export default function StudentDashboardPage() {
 
           {/* Card 2: Approved */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -203,7 +203,7 @@ export default function StudentDashboardPage() {
 
           {/* Card 3: Unread */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -230,7 +230,7 @@ export default function StudentDashboardPage() {
 
           {/* Card 4: Completed */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -262,7 +262,7 @@ export default function StudentDashboardPage() {
           <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-gray-100 shadow-2xs flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase">
+                <span className="text-[11px] font-bold tracking-wider text-[#556830] uppercase">
                   NEXT CONSULTATION
                 </span>
                 {nextConsultation && (
@@ -286,7 +286,7 @@ export default function StudentDashboardPage() {
 
                   {/* Faculty row */}
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-[#0d381e] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                    <div className="w-10 h-10 rounded-xl bg-[#52642D] text-white flex items-center justify-center font-bold text-sm shadow-xs">
                       {nextConsultation.facultyInitials}
                     </div>
                     <div>
@@ -365,7 +365,7 @@ export default function StudentDashboardPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href={`/facultylink/student/messages?req=${nextConsultation.id}`}
-                  className="px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs sm:text-sm font-semibold hover:bg-[#14532D] shadow-sm transition"
+                  className="px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-xs sm:text-sm font-semibold hover:bg-[#556830] shadow-sm transition"
                 >
                   Open Conversation
                 </Link>
@@ -427,7 +427,7 @@ export default function StudentDashboardPage() {
               <span className="text-xs text-gray-400">Activity timeline</span>
               <Link
                 href="/facultylink/student/requests"
-                className="text-xs font-semibold text-[#14532D] hover:underline"
+                className="text-xs font-semibold text-[#556830] hover:underline"
               >
                 View full record
               </Link>
@@ -448,7 +448,7 @@ export default function StudentDashboardPage() {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-2xs hover:shadow-md hover:border-emerald-200 transition group flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#0d381e] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#52642D] group-hover:text-white transition">
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -493,7 +493,7 @@ export default function StudentDashboardPage() {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-2xs hover:shadow-md hover:border-emerald-200 transition group flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#0d381e] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#52642D] group-hover:text-white transition">
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -538,7 +538,7 @@ export default function StudentDashboardPage() {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-2xs hover:shadow-md hover:border-emerald-200 transition group flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#0d381e] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#52642D] group-hover:text-white transition">
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -655,7 +655,7 @@ export default function StudentDashboardPage() {
                 selectedRequestModal.status !== "Cancelled" && (
                   <Link
                     href={`/facultylink/student/messages?req=${selectedRequestModal.id}`}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#0d381e] hover:bg-[#14532D] rounded-lg shadow-xs"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-[#52642D] hover:bg-[#556830] rounded-lg shadow-xs"
                   >
                     Open Conversation
                   </Link>

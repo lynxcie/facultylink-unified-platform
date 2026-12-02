@@ -415,7 +415,7 @@ function FacultyConsultationsInner() {
       <div className="space-y-6">
         {/* Top Header Block matching Figma Screenshots */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             CONSULTATION MANAGEMENT
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -432,7 +432,7 @@ function FacultyConsultationsInner() {
             onClick={() => setActiveTab("requests")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "requests"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -442,7 +442,7 @@ function FacultyConsultationsInner() {
             onClick={() => setActiveTab("availability")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "availability"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -452,7 +452,7 @@ function FacultyConsultationsInner() {
             onClick={() => setActiveTab("history")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "history"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -481,7 +481,7 @@ function FacultyConsultationsInner() {
                   onClick={() => setActiveFilter(opt)}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
                     activeFilter === opt
-                      ? "bg-[#0d381e] text-white shadow-2xs"
+                      ? "bg-[#52642D] text-white shadow-2xs"
                       : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
                   }`}
                 >
@@ -665,7 +665,7 @@ function FacultyConsultationsInner() {
                         req.status === "Alternative Time Proposed") && (
                         <Link
                           href={`/facultylink/faculty-portal/messages?req=${req.id}`}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d381e] text-white text-xs font-semibold hover:bg-[#14532D] shadow-2xs transition"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#52642D] text-white text-xs font-semibold hover:bg-[#556830] shadow-2xs transition"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path
@@ -730,7 +730,7 @@ function FacultyConsultationsInner() {
                             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
                               approveDisabled
                                 ? "bg-gray-200 text-gray-400 border border-gray-200 cursor-not-allowed"
-                                : "cursor-pointer bg-[#0d381e] text-white hover:bg-[#14532D] shadow-2xs"
+                                : "cursor-pointer bg-[#52642D] text-white hover:bg-[#556830] shadow-2xs"
                             }`}
                           >
                             Approve
@@ -830,7 +830,7 @@ function FacultyConsultationsInner() {
                     min={todayStr}
                     value={newDate}
                     onChange={(e) => setNewDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -844,7 +844,7 @@ function FacultyConsultationsInner() {
                       type="time"
                       value={newStartTime}
                       onChange={(e) => setNewStartTime(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                       required
                     />
                   </div>
@@ -856,7 +856,7 @@ function FacultyConsultationsInner() {
                       type="time"
                       value={newEndTime}
                       onChange={(e) => setNewEndTime(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                       required
                     />
                   </div>
@@ -871,7 +871,7 @@ function FacultyConsultationsInner() {
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
                     placeholder="e.g. Faculty Office Room 204 or Online (Google Meet)"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -879,7 +879,7 @@ function FacultyConsultationsInner() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] shadow-2xs transition"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] shadow-2xs transition"
                   >
                     Add Available Time
                   </button>
@@ -1080,7 +1080,7 @@ function FacultyConsultationsInner() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 border border-gray-200 shadow-xl space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#14532D]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#556830]">
                   Propose Alternative Schedule
                 </div>
                 <h3 className="text-xl font-extrabold text-gray-900 mt-0.5">
@@ -1132,7 +1132,7 @@ function FacultyConsultationsInner() {
                         }}
                         className={`cursor-pointer px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${
                           selected
-                            ? "bg-[#0d381e] text-white border-[#0d381e]"
+                            ? "bg-[#52642D] text-white border-[#52642D]"
                             : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-emerald-50 hover:border-emerald-300"
                         }`}
                       >
@@ -1157,7 +1157,7 @@ function FacultyConsultationsInner() {
                     setAltDate(e.target.value);
                     setAltError(null);
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   required
                 />
               </div>
@@ -1174,7 +1174,7 @@ function FacultyConsultationsInner() {
                       setAltStartTime(e.target.value);
                       setAltError(null);
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -1189,7 +1189,7 @@ function FacultyConsultationsInner() {
                       setAltEndTime(e.target.value);
                       setAltError(null);
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -1204,7 +1204,7 @@ function FacultyConsultationsInner() {
                   value={altLocation}
                   onChange={(e) => setAltLocation(e.target.value)}
                   placeholder="e.g. Faculty Office, Room 302, Google Meet"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                 />
               </div>
 
@@ -1219,7 +1219,7 @@ function FacultyConsultationsInner() {
                 <button
                   type="submit"
                   disabled={altSubmitting}
-                  className="cursor-pointer px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] disabled:opacity-60 transition"
+                  className="cursor-pointer px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] disabled:opacity-60 transition"
                 >
                   {altSubmitting ? "Sending..." : "Send Proposed Time"}
                 </button>

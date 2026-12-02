@@ -68,7 +68,7 @@ export default function AdminDashboardPage() {
         {/* Top Header Block */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+            <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
               ADMINISTRATOR DASHBOARD
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {/* Card 1: Total users */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
 
           {/* Card 2: Active faculty profiles */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 14l9-5-9-5-9 5 9 5z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -119,7 +119,7 @@ export default function AdminDashboardPage() {
 
           {/* Card 3: Support requests */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
 
           {/* Card 4: Completed consultations */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
@@ -153,7 +153,7 @@ export default function AdminDashboardPage() {
 
           {/* Card 5: Submitted feedback */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
@@ -179,7 +179,7 @@ export default function AdminDashboardPage() {
               </h3>
               <Link
                 href="/facultylink/admin/reports"
-                className="text-xs font-semibold text-[#14532D] hover:underline"
+                className="text-xs font-semibold text-[#556830] hover:underline"
               >
                 Open reports
               </Link>
@@ -209,7 +209,7 @@ export default function AdminDashboardPage() {
                     <div className="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
                       {count > 0 && (
                         <div
-                          className="bg-[#14532D] h-full rounded-full transition-all duration-300"
+                          className="bg-[#556830] h-full rounded-full transition-all duration-300"
                           style={{ width: `${Math.max(widthPercent, 12)}%` }}
                         />
                       )}

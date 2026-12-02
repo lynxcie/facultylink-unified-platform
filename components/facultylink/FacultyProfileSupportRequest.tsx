@@ -57,24 +57,24 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
       <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
         <div>
-          <h2 className="text-xl font-bold text-[#14532D]">
+          <h2 className="text-xl font-bold text-[#556830]">
             Available Consultation Slots
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Select a verified office or virtual consultation schedule.
           </p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#14532D] border border-emerald-200">
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#556830] border border-emerald-200">
           {faculty.consultationSlots.filter((s) => s.status === "open").length} Slots Open
         </span>
       </div>
 
       {bookingSuccess ? (
         <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center animate-in fade-in">
-          <div className="w-12 h-12 rounded-full bg-[#14532D] text-white flex items-center justify-center mx-auto mb-3 text-xl font-bold shadow-sm">
+          <div className="w-12 h-12 rounded-full bg-[#556830] text-white flex items-center justify-center mx-auto mb-3 text-xl font-bold shadow-sm">
             ✓
           </div>
-          <h3 className="text-lg font-bold text-[#14532D] mb-1">
+          <h3 className="text-lg font-bold text-[#556830] mb-1">
             Academic Support Requested!
           </h3>
           <p className="text-xs text-slate-600 max-w-md mx-auto mb-4">
@@ -89,7 +89,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
           <button
             type="button"
             onClick={() => setBookingSuccess(false)}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[#14532D] bg-white border border-emerald-300 hover:bg-emerald-100 transition-colors"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[#556830] bg-white border border-emerald-300 hover:bg-emerald-100 transition-colors"
           >
             Schedule Another Slot
           </button>
@@ -110,7 +110,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
                     !isOpen
                       ? "opacity-60 bg-slate-50 border-slate-200 cursor-not-allowed"
                       : isSelected
-                      ? "border-[#14532D] bg-emerald-50/50 ring-2 ring-[#14532D]/20 shadow-sm"
+                      ? "border-[#556830] bg-emerald-50/50 ring-2 ring-[#556830]/20 shadow-sm"
                       : "border-slate-200 hover:border-slate-300 bg-white"
                   }`}
                 >
@@ -118,7 +118,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0 ${
                         isSelected
-                          ? "border-[#14532D] bg-[#14532D]"
+                          ? "border-[#556830] bg-[#556830]"
                           : "border-slate-300 bg-white"
                       }`}
                     >
@@ -130,7 +130,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
                         <span className="font-bold text-sm text-slate-800">
                           {slot.day}, {slot.date}
                         </span>
-                        <span className="text-xs text-[#14532D] font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">
+                        <span className="text-xs text-[#556830] font-semibold bg-white px-2 py-0.5 rounded border border-slate-200">
                           {slot.time}
                         </span>
                       </div>
@@ -144,7 +144,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
                     <span
                       className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                         isOpen
-                          ? "bg-emerald-100 text-[#14532D]"
+                          ? "bg-emerald-100 text-[#556830]"
                           : "bg-slate-200 text-slate-600"
                       }`}
                     >
@@ -168,7 +168,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
                 value={consultationTopic}
                 onChange={(e) => setConsultationTopic(e.target.value)}
                 placeholder="Briefly state your subject questions, thesis inquiry, or learning assistance needs..."
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#556830]"
               />
             </div>
           )}
@@ -188,7 +188,7 @@ export default function FacultyProfileSupportRequest({ faculty }: FacultyProfile
           <button
             type="submit"
             disabled={!selectedSlot || selectedSlot.status !== "open" || isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#14532D] hover:bg-[#166534] active:bg-[#0f3d21] disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#D4A72C] focus:ring-offset-2"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#556830] hover:bg-[#667B3A] active:bg-[#445424] disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#8DA654] focus:ring-offset-2"
           >
             {isSubmitting ? (
               <span>Registering Consultation...</span>

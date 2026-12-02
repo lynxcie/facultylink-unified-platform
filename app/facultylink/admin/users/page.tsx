@@ -29,7 +29,7 @@ export default function UserManagementPage() {
       <div className="space-y-6">
         {/* Top Header Block matching Figma Screenshot 2 */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             USER MANAGEMENT
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -63,7 +63,7 @@ export default function UserManagementPage() {
                       {/* USER Column */}
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-[#0d381e] text-white flex items-center justify-center font-bold text-xs shadow-2xs flex-shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-[#52642D] text-white flex items-center justify-center font-bold text-xs shadow-2xs flex-shrink-0">
                             {user.initials}
                           </div>
                           <div>

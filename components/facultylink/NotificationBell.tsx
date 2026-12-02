@@ -324,7 +324,7 @@ export default function NotificationBell({ user }: NotificationBellProps) {
               <div className="flex items-center gap-2">
                 <h4 className="text-xs font-bold text-gray-900">Notifications</h4>
                 {unreadCount > 0 && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#14532D]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#556830]">
                     {unreadCount} new
                   </span>
                 )}
@@ -333,7 +333,7 @@ export default function NotificationBell({ user }: NotificationBellProps) {
                 <button
                   type="button"
                   onClick={markAllRead}
-                  className="text-[11px] font-semibold text-[#14532D] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[#556830] hover:underline cursor-pointer"
                 >
                   Mark all as read
                 </button>
@@ -396,7 +396,7 @@ export default function NotificationBell({ user }: NotificationBellProps) {
                   setModalFilter("all");
                   setShowAllModal(true);
                 }}
-                className="text-xs font-bold text-[#14532D] hover:underline mx-auto cursor-pointer"
+                className="text-xs font-bold text-[#556830] hover:underline mx-auto cursor-pointer"
               >
                 See All Notifications ({notifications.length})
               </button>
@@ -442,7 +442,7 @@ export default function NotificationBell({ user }: NotificationBellProps) {
                   onClick={() => setModalFilter("all")}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
                     modalFilter === "all"
-                      ? "bg-[#0d381e] text-white"
+                      ? "bg-[#52642D] text-white"
                       : "text-gray-600 hover:bg-gray-200/70"
                   }`}
                 >
@@ -453,7 +453,7 @@ export default function NotificationBell({ user }: NotificationBellProps) {
                   onClick={() => setModalFilter("unread")}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
                     modalFilter === "unread"
-                      ? "bg-[#0d381e] text-white"
+                      ? "bg-[#52642D] text-white"
                       : "text-gray-600 hover:bg-gray-200/70"
                   }`}
                 >
@@ -464,7 +464,7 @@ export default function NotificationBell({ user }: NotificationBellProps) {
                 <button
                   type="button"
                   onClick={markAllRead}
-                  className="text-xs font-semibold text-[#14532D] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#556830] hover:underline cursor-pointer"
                 >
                   Mark all as read
                 </button>

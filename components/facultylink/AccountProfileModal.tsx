@@ -114,7 +114,7 @@ export default function AccountProfileModal({ user, onClose }: AccountProfileMod
         {/* Modal Header */}
         <div className="flex items-start justify-between pb-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#0d381e] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <div className="w-11 h-11 rounded-xl bg-[#52642D] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               {initials}
             </div>
             <div>
@@ -176,7 +176,7 @@ export default function AccountProfileModal({ user, onClose }: AccountProfileMod
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]"
             />
           </div>
 
@@ -188,7 +188,7 @@ export default function AccountProfileModal({ user, onClose }: AccountProfileMod
             <select
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]"
             >
               {deptOptions.map((dept) => (
                 <option key={dept} value={dept}>
@@ -215,7 +215,7 @@ export default function AccountProfileModal({ user, onClose }: AccountProfileMod
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Leave blank to keep"
-                    className="w-full px-3 py-2 pr-9 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                    className="w-full px-3 py-2 pr-9 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]"
                   />
                   <button
                     type="button"
@@ -247,7 +247,7 @@ export default function AccountProfileModal({ user, onClose }: AccountProfileMod
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter new password"
-                    className="w-full px-3 py-2 pr-9 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                    className="w-full px-3 py-2 pr-9 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]"
                   />
                   <button
                     type="button"
@@ -283,7 +283,7 @@ export default function AccountProfileModal({ user, onClose }: AccountProfileMod
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#0d381e] hover:bg-[#14532D] shadow-xs transition disabled:opacity-60"
+              className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#52642D] hover:bg-[#556830] shadow-xs transition disabled:opacity-60"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>

@@ -51,7 +51,7 @@ export default function StudentPortalShell({
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 font-sans text-gray-800">
         <div className="bg-white max-w-sm w-full p-8 rounded-2xl border border-gray-200 shadow-sm text-center space-y-4">
-          <div className="w-10 h-10 border-3 border-emerald-200 border-t-[#0d381e] rounded-full animate-spin mx-auto" />
+          <div className="w-10 h-10 border-3 border-emerald-200 border-t-[#52642D] rounded-full animate-spin mx-auto" />
           <div>
             <h3 className="text-base font-bold text-gray-900">
               Verifying Academic Support Access
@@ -63,7 +63,7 @@ export default function StudentPortalShell({
           <div className="pt-2">
             <Link
               href={`/facultylink/login?redirect=${encodeURIComponent(pathname || "/facultylink/student")}`}
-              className="text-xs font-semibold text-[#14532D] hover:underline"
+              className="text-xs font-semibold text-[#556830] hover:underline"
             >
               Click here if not redirected automatically →
             </Link>
@@ -98,14 +98,14 @@ export default function StudentPortalShell({
             {currentUser.role === "faculty" ? (
               <Link
                 href="/facultylink/faculty-portal"
-                className="block w-full py-2.5 px-4 bg-[#0d381e] text-white rounded-xl text-xs font-bold hover:bg-[#14532D] shadow-sm transition"
+                className="block w-full py-2.5 px-4 bg-[#52642D] text-white rounded-xl text-xs font-bold hover:bg-[#556830] shadow-sm transition"
               >
                 Go to Faculty Workspace
               </Link>
             ) : (
               <Link
                 href="/facultylink/admin"
-                className="block w-full py-2.5 px-4 bg-[#0d381e] text-white rounded-xl text-xs font-bold hover:bg-[#14532D] shadow-sm transition"
+                className="block w-full py-2.5 px-4 bg-[#52642D] text-white rounded-xl text-xs font-bold hover:bg-[#556830] shadow-sm transition"
               >
                 Go to Admin Management
               </Link>
@@ -228,7 +228,7 @@ export default function StudentPortalShell({
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col md:flex-row font-sans text-gray-800 antialiased">
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-[#0d381e] text-white px-4 py-3 flex items-center justify-between border-b border-emerald-900 sticky top-0 z-50">
+      <div className="md:hidden bg-[#52642D] text-white px-4 py-3 flex items-center justify-between border-b border-emerald-900 sticky top-0 z-50">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-emerald-700/60 flex items-center justify-center text-emerald-200">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -263,7 +263,7 @@ export default function StudentPortalShell({
 
       {/* Sidebar (Desktop & Mobile Drawer) matching Figma */}
       <aside
-        className={`w-64 bg-[#0d381e] text-white flex-shrink-0 flex flex-col justify-between transition-all duration-200 z-40 ${
+        className={`w-64 bg-[#52642D] text-white flex-shrink-0 flex flex-col justify-between transition-all duration-200 z-40 ${
           mobileMenuOpen ? "fixed inset-y-0 left-0" : "hidden md:flex"
         }`}
       >
@@ -309,7 +309,7 @@ export default function StudentPortalShell({
                 >
                   {/* Left accent bar on active item matching Figma */}
                   {isActive && (
-                    <div className="absolute left-1 top-2.5 bottom-2.5 w-1 bg-[#D4A72C] rounded-full" />
+                    <div className="absolute left-1 top-2.5 bottom-2.5 w-1 bg-[#8DA654] rounded-full" />
                   )}
                   <span className={`${isActive ? "text-white ml-1.5" : "text-emerald-300"}`}>
                     {item.icon}
@@ -325,7 +325,7 @@ export default function StudentPortalShell({
         <div className="p-5 border-t border-emerald-900/60 bg-[#0a2c17]/50">
           <div className="text-[11px] text-emerald-300/60 leading-relaxed">
             <p className="font-semibold text-emerald-200/80">Local demo only</p>
-            <p>Not an official CHMSU deployment.</p>
+            <p>Academic Support Platform.</p>
           </div>
           <div className="mt-3 pt-3 border-t border-emerald-900/40 flex items-center justify-between text-xs text-emerald-200/60">
             <Link href="/" className="hover:text-emerald-100 underline decoration-emerald-600">
@@ -362,7 +362,7 @@ export default function StudentPortalShell({
                 className="flex items-center gap-3 pl-1 pr-2 py-1 rounded-full hover:bg-gray-100 transition text-left"
               >
                 {/* Dark green circle avatar with student initials */}
-                <div className="w-8 h-8 rounded-full bg-[#0d381e] text-white flex items-center justify-center text-xs font-bold shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-[#52642D] text-white flex items-center justify-center text-xs font-bold shadow-xs">
                   {userInitials}
                 </div>
                 <div className="hidden sm:block text-left">
@@ -384,7 +384,7 @@ export default function StudentPortalShell({
                       setUserDropdownOpen(false);
                       setProfileModalOpen(true);
                     }}
-                    className="w-full text-left px-4 py-2 text-xs text-[#14532D] font-semibold hover:bg-emerald-50"
+                    className="w-full text-left px-4 py-2 text-xs text-[#556830] font-semibold hover:bg-emerald-50"
                   >
                     Edit My Profile
                   </button>

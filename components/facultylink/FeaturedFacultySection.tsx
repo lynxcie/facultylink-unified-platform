@@ -25,19 +25,19 @@ export default function FeaturedFacultySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#EA7C2B] block mb-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#7C9448] block mb-2">
               Faculty Mentors
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#556830]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#475827]">
               Featured Faculty Mentors
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Connect with approved CHMSU faculty members available for consultations.
+              Connect with approved faculty members available for consultations.
             </p>
           </div>
           <Link
             href="/facultylink/faculty"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#3E8AD1] hover:text-[#5BA4E5] underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#556830] hover:text-[#667B3A] underline underline-offset-4"
           >
             <span>
               View Full Directory ({approvedFaculty.length} Mentor

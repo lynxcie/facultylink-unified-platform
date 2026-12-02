@@ -26,9 +26,9 @@ export default function Footer() {
               A consolidated institutional solution connecting students, faculty members, and professional training coordinators across a unified digital learning framework.
             </p>
 
-            {/* University Text Identity */}
+            {/* Academic Identity */}
             <div className="pt-2 text-xs text-[#FFF3D6] font-semibold tracking-wide">
-              CARLOS HILADO MEMORIAL STATE UNIVERSITY
+              UNIFIED ACADEMIC SUPPORT &amp; TRAINING PLATFORM
             </div>
           </div>
 
@@ -88,7 +88,7 @@ export default function Footer() {
           <div className="flex items-center gap-2 text-center sm:text-left">
             <span className="w-2 h-2 rounded-full bg-[#FFF3D6] flex-shrink-0" />
             <p className="font-medium text-white">
-              Prototype for academic presentation. Not an official CHMSU deployment.
+              Prototype for academic presentation.
             </p>
           </div>
           <div className="text-[11px] text-white/80 font-mono">

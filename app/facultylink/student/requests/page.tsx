@@ -12,6 +12,7 @@ import {
 import { toInitials } from "@/lib/useLiveUsers";
 import { getTodayDateString, isSlotInPast } from "@/lib/bookingTime";
 import type { DbConsultationRequest } from "@/app/api/consultations/requests/route";
+import type { DbLearningAssessment } from "@/app/api/learning/assessments/route";
 import type { DbAssessmentAttempt } from "@/app/api/learning/attempts/route";
 
 type TabKey = "requests" | "appointments" | "history" | "feedback";
@@ -38,6 +39,7 @@ export default function MyAcademicSupportPage() {
   const [dbRequests, setDbRequests] = useState<DbConsultationRequest[]>([]);
   const [hasLoaded, setHasLoaded] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [dbAssessments, setDbAssessments] = useState<DbLearningAssessment[]>([]);
   const [dbAttempts, setDbAttempts] = useState<DbAssessmentAttempt[]>([]);
   const [todayStr, setTodayStr] = useState("");
 
@@ -51,8 +53,11 @@ export default function MyAcademicSupportPage() {
   const fetchStudentRequests = useCallback(async () => {
     if (!currentUserId) return;
     try {
-      const [reqRes, attRes] = await Promise.all([
+      const [reqRes, assessRes, attRes] = await Promise.all([
         fetch(`/api/consultations/requests?studentId=${encodeURIComponent(currentUserId)}`, {
+          cache: "no-store",
+        }),
+        fetch(`/api/learning/assessments?studentId=${encodeURIComponent(currentUserId)}`, {
           cache: "no-store",
         }),
         fetch(`/api/learning/attempts?studentId=${encodeURIComponent(currentUserId)}`, {
@@ -71,6 +76,12 @@ export default function MyAcademicSupportPage() {
       } else {
         setLoadError(true);
       }
+      if (assessRes.ok) {
+        const asData = await assessRes.json();
+        if (asData.success && Array.isArray(asData.assessments)) {
+          setDbAssessments(asData.assessments as DbLearningAssessment[]);
+        }
+      }
       if (attRes.ok) {
         const aData = await attRes.json();
         if (aData.success && Array.isArray(aData.attempts)) {
@@ -81,6 +92,14 @@ export default function MyAcademicSupportPage() {
       setLoadError(true);
     }
   }, [currentUserId]);
+
+  const attemptedAssessmentIds = new Set(dbAttempts.map((a) => a.assessmentId));
+  const getFacultyAssessmentState = (facultyId: string): "pending" | "completed" | "none" => {
+    const facultyAssessments = dbAssessments.filter((a) => a.facultyId === facultyId);
+    if (facultyAssessments.length === 0) return "none";
+    const hasPending = facultyAssessments.some((a) => !attemptedAssessmentIds.has(a.id));
+    return hasPending ? "pending" : "completed";
+  };
 
   useEffect(() => {
     const t0 = setTimeout(() => {
@@ -275,7 +294,7 @@ export default function MyAcademicSupportPage() {
       <div className="space-y-7">
         {/* Top Header Block */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             MY ACADEMIC SUPPORT
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -292,7 +311,7 @@ export default function MyAcademicSupportPage() {
             onClick={() => setActiveTab("requests")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "requests"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -302,7 +321,7 @@ export default function MyAcademicSupportPage() {
             onClick={() => setActiveTab("appointments")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "appointments"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -312,7 +331,7 @@ export default function MyAcademicSupportPage() {
             onClick={() => setActiveTab("history")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "history"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -322,7 +341,7 @@ export default function MyAcademicSupportPage() {
             onClick={() => setActiveTab("feedback")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "feedback"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -352,7 +371,7 @@ export default function MyAcademicSupportPage() {
                   onClick={() => setStatusFilter(status)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                     statusFilter === status
-                      ? "bg-emerald-100/80 text-[#0d381e] border border-emerald-600 shadow-2xs"
+                      ? "bg-emerald-100/80 text-[#52642D] border border-emerald-600 shadow-2xs"
                       : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
                   }`}
                 >
@@ -400,7 +419,7 @@ export default function MyAcademicSupportPage() {
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="text-xs font-bold text-[#14532D]">
+                        <span className="text-xs font-bold text-[#556830]">
                           {req.id}
                         </span>
                         <span
@@ -466,7 +485,7 @@ export default function MyAcademicSupportPage() {
                             className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition shadow-2xs ${
                               proposedExpired
                                 ? "bg-gray-100 border border-gray-200 text-gray-400 cursor-not-allowed"
-                                : "cursor-pointer bg-[#0d381e] text-white hover:bg-[#14532D]"
+                                : "cursor-pointer bg-[#52642D] text-white hover:bg-[#556830]"
                             }`}
                           >
                             Accept Time
@@ -482,12 +501,18 @@ export default function MyAcademicSupportPage() {
                       )}
                       {req.status === "Completed" && (
                         <>
-                          <Link
-                            href="/facultylink/student/learning-hub?tab=assessments"
-                            className="px-3.5 py-2 bg-[#0d381e] text-white rounded-xl text-xs font-semibold hover:bg-[#14532D] transition shadow-2xs"
-                          >
-                            Take Assessment
-                          </Link>
+                          {getFacultyAssessmentState(req.facultyId) === "pending" ? (
+                            <Link
+                              href="/facultylink/student/learning-hub?tab=assessments"
+                              className="px-3.5 py-2 bg-[#52642D] text-white rounded-xl text-xs font-semibold hover:bg-[#556830] transition shadow-2xs"
+                            >
+                              Take Assessment
+                            </Link>
+                          ) : getFacultyAssessmentState(req.facultyId) === "completed" ? (
+                            <span className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
+                              Assessment Completed
+                            </span>
+                          ) : null}
                           {req.feedback ? (
                             <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
                               Feedback Sent ({req.feedback.rating}/5)
@@ -575,7 +600,7 @@ export default function MyAcademicSupportPage() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-bold text-[#14532D]">
+                      <span className="text-xs font-bold text-[#556830]">
                         {req.id}
                       </span>
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -615,7 +640,7 @@ export default function MyAcademicSupportPage() {
                   <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
                     <Link
                       href={`/facultylink/student/messages?req=${req.id}`}
-                      className="px-5 py-2.5 bg-[#0d381e] text-white rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#14532D] shadow-xs transition"
+                      className="px-5 py-2.5 bg-[#52642D] text-white rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#556830] shadow-xs transition"
                     >
                       Open Conversation
                     </Link>
@@ -656,7 +681,7 @@ export default function MyAcademicSupportPage() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-bold text-[#14532D]">
+                      <span className="text-xs font-bold text-[#556830]">
                         {req.id}
                       </span>
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -694,12 +719,18 @@ export default function MyAcademicSupportPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
-                    <Link
-                      href="/facultylink/student/learning-hub?tab=assessments"
-                      className="px-3.5 py-2 bg-[#0d381e] text-white rounded-xl text-xs font-semibold hover:bg-[#14532D] transition shadow-2xs"
-                    >
-                      Take Assessment
-                    </Link>
+                    {getFacultyAssessmentState(req.facultyId) === "pending" ? (
+                      <Link
+                        href="/facultylink/student/learning-hub?tab=assessments"
+                        className="px-3.5 py-2 bg-[#52642D] text-white rounded-xl text-xs font-semibold hover:bg-[#556830] transition shadow-2xs"
+                      >
+                        Take Assessment
+                      </Link>
+                    ) : getFacultyAssessmentState(req.facultyId) === "completed" ? (
+                      <span className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
+                        Assessment Completed
+                      </span>
+                    ) : null}
                     {req.feedback ? (
                       <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
                         Feedback Sent ({req.feedback.rating}/5)
@@ -842,7 +873,7 @@ export default function MyAcademicSupportPage() {
                   <button
                     type="submit"
                     disabled={isSavingFeedback}
-                    className="w-full py-2 bg-[#0d381e] text-white text-xs font-semibold rounded-xl hover:bg-[#14532D] disabled:opacity-60 transition"
+                    className="w-full py-2 bg-[#52642D] text-white text-xs font-semibold rounded-xl hover:bg-[#556830] disabled:opacity-60 transition"
                   >
                     {feedbackSubmittedSuccess
                       ? "Feedback Saved!"
@@ -881,7 +912,7 @@ export default function MyAcademicSupportPage() {
                       <span className="text-xs font-bold text-gray-900">
                         {fb.topic}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#D4A72C]/20 text-[#855d04] border border-[#D4A72C]/40">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#8DA654]/20 text-[#855d04] border border-[#B9CA96]/40">
                         {fb.rating}/5
                       </span>
                     </div>
@@ -907,7 +938,7 @@ export default function MyAcademicSupportPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-gray-100 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-bold text-[#14532D] bg-emerald-50 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-bold text-[#556830] bg-emerald-50 px-2.5 py-1 rounded-full">
                   {selectedDetails.id}
                 </span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
@@ -1000,7 +1031,7 @@ export default function MyAcademicSupportPage() {
                   )}
                   <Link
                     href="/facultylink/student/learning-hub?tab=assessments"
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#0d381e] hover:bg-[#14532D] rounded-lg shadow-xs"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-[#52642D] hover:bg-[#556830] rounded-lg shadow-xs"
                   >
                     Take Assessment
                   </Link>
@@ -1009,7 +1040,7 @@ export default function MyAcademicSupportPage() {
                 selectedDetails.status !== "Cancelled" ? (
                 <Link
                   href={`/facultylink/student/messages?req=${selectedDetails.id}`}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0d381e] hover:bg-[#14532D] rounded-lg shadow-xs"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#52642D] hover:bg-[#556830] rounded-lg shadow-xs"
                 >
                   Open Conversation
                 </Link>

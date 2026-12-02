@@ -207,7 +207,7 @@ export default function Header() {
                 <span className="text-[10px] text-white/85">Portal Guest</span>
               </div>
             </div>
-            <span className="text-[11px] text-[#FFF3D6] font-mono">CHMSU Prototype</span>
+            <span className="text-[11px] text-[#FFF3D6] font-mono">Academic Prototype</span>
           </div>
         </div>
       )}

@@ -86,18 +86,18 @@ export default function FacultyLinkHeader() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white shadow-sm border-b border-slate-200">
       {/* Top Unified System Switcher Bar */}
-      <div className="w-full bg-[#52642D] text-white text-xs py-1.5 px-4 sm:px-8 border-b border-[#EA7C2B]/40">
+      <div className="w-full bg-[#52642D] text-white text-xs py-1.5 px-4 sm:px-8 border-b border-[#8DA654]/40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5">
           <div className="flex items-center gap-2 font-medium text-slate-100">
-            <span className="w-2 h-2 rounded-full bg-[#EA7C2B]" />
-            <span className="tracking-wide">CHMSU Unified Academic Platform</span>
+            <span className="w-2 h-2 rounded-full bg-[#C7D99B]" />
+            <span className="tracking-wide">Unified Academic Platform</span>
             <span className="text-white/40 hidden sm:inline">|</span>
-            <span className="text-amber-200 font-semibold hidden sm:inline">FacultyLink Subsystem</span>
+            <span className="text-[#DCE8BE] font-semibold hidden sm:inline">FacultyLink Subsystem</span>
           </div>
           <div className="flex items-center gap-3 text-[11px]">
             <Link
               href="/"
-              className="text-slate-100 hover:text-amber-200 flex items-center gap-1 font-semibold transition-colors underline underline-offset-2"
+              className="text-slate-100 hover:text-[#DCE8BE] flex items-center gap-1 font-semibold transition-colors underline underline-offset-2"
             >
               <span>← Return to Mother Dashboard</span>
             </Link>
@@ -109,12 +109,12 @@ export default function FacultyLinkHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
         {/* Brand Identity */}
         <Link href="/facultylink" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-[#667B3A] text-white flex items-center justify-center font-extrabold text-base border-2 border-[#EA7C2B] shadow-sm group-hover:bg-[#5B6E33] transition-colors">
+          <div className="w-10 h-10 rounded-xl bg-[#667B3A] text-white flex items-center justify-center font-extrabold text-base border-2 border-[#B9CA96] shadow-sm group-hover:bg-[#5B6E33] transition-colors">
             FL
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-xl font-black text-[#556830] tracking-tight block leading-tight">
+              <span className="text-xl font-black text-[#475827] tracking-tight block leading-tight">
                 FacultyLink
               </span>
               <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-[#F4F7EC] text-[#556830] border border-[#D4DFBC]">
@@ -156,7 +156,7 @@ export default function FacultyLinkHeader() {
                 className="flex items-center gap-2 hover:opacity-85 transition"
                 title={`Open ${currentUser.role} workspace`}
               >
-                <div className="w-8 h-8 rounded-full bg-[#667B3A] text-white font-bold text-xs flex items-center justify-center border border-[#EA7C2B]">
+                <div className="w-8 h-8 rounded-full bg-[#667B3A] text-white font-bold text-xs flex items-center justify-center border border-[#B9CA96]">
                   {userInitials}
                 </div>
                 <div className="text-left text-xs">
@@ -180,7 +180,7 @@ export default function FacultyLinkHeader() {
             <div className="flex items-center gap-2">
               <Link
                 href="/facultylink/login"
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#3E8AD1] bg-[#EBF5FD] hover:bg-[#DCEEFB] border border-[#C5E2FA] transition-colors"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#556830] bg-white hover:bg-[#F4F7EC] border border-[#D4DFBC] transition-colors"
               >
                 Sign In
               </Link>
@@ -249,7 +249,7 @@ export default function FacultyLinkHeader() {
                 <Link
                   href="/facultylink/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-center px-3 py-2 rounded-lg text-xs font-semibold text-[#3E8AD1] border border-[#C5E2FA] bg-[#EBF5FD]"
+                  className="text-center px-3 py-2 rounded-lg text-xs font-semibold text-[#556830] border border-[#D4DFBC] bg-white"
                 >
                   Sign In
                 </Link>

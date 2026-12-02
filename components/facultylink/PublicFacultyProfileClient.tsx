@@ -140,7 +140,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
         </p>
         <Link
           href="/facultylink/faculty"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#14532D] text-white text-xs font-bold hover:bg-[#0d381e] transition"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#556830] text-white text-xs font-bold hover:bg-[#52642D] transition"
         >
           ← Back to Faculty Directory
         </Link>
@@ -222,19 +222,19 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
     <>
       {/* Breadcrumb Navigation */}
       <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-8" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-[#14532D] transition-colors">
+        <Link href="/" className="hover:text-[#556830] transition-colors">
           Mother Dashboard
         </Link>
         <span>/</span>
-        <Link href="/facultylink" className="hover:text-[#14532D] transition-colors">
+        <Link href="/facultylink" className="hover:text-[#556830] transition-colors">
           FacultyLink
         </Link>
         <span>/</span>
-        <Link href="/facultylink/faculty" className="hover:text-[#14532D] transition-colors">
+        <Link href="/facultylink/faculty" className="hover:text-[#556830] transition-colors">
           Faculty Directory
         </Link>
         <span>/</span>
-        <span className="text-[#14532D] font-bold">{faculty.name}</span>
+        <span className="text-[#556830] font-bold">{faculty.name}</span>
       </nav>
 
       {/* Profile Grid Layout */}
@@ -243,19 +243,19 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
         <div className="lg:col-span-7 space-y-6">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-6">
-              <div className="w-20 h-20 rounded-2xl bg-[#14532D] text-white font-black text-2xl flex items-center justify-center border-2 border-[#D4A72C] shadow-md flex-shrink-0">
+              <div className="w-20 h-20 rounded-2xl bg-[#556830] text-white font-black text-2xl flex items-center justify-center border-2 border-[#B9CA96] shadow-md flex-shrink-0">
                 {faculty.avatarInitials}
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#14532D] border border-emerald-200">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#556830] border border-emerald-200">
                     {openSlotsCount > 0 ? `${openSlotsCount} Open Slot${openSlotsCount === 1 ? "" : "s"}` : "No Open Slots"}
                   </span>
                   {avgRating && (
                     <span className="text-xs text-[#D4A72C] font-bold">★ {avgRating}</span>
                   )}
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#14532D] leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#556830] leading-tight">
                   {faculty.name}
                 </h1>
                 <p className="text-sm font-semibold text-slate-600 mt-0.5">
@@ -278,7 +278,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-[#14532D] mb-3">
+            <h2 className="text-lg font-bold text-[#556830] mb-3">
               Faculty Biography &amp; Mentorship Focus
             </h2>
             <p className="text-sm text-slate-700 leading-relaxed">
@@ -295,7 +295,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
                 {faculty.subjects.map((subj, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-lg bg-emerald-50 text-[#14532D] border border-emerald-200 text-xs font-semibold"
+                    className="px-3 py-1 rounded-lg bg-emerald-50 text-[#556830] border border-emerald-200 text-xs font-semibold"
                   >
                     {subj}
                   </span>
@@ -324,13 +324,13 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
 
           {faculty.qualifications.length > 0 && (
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-              <h2 className="text-lg font-bold text-[#14532D] mb-4">
+              <h2 className="text-lg font-bold text-[#556830] mb-4">
                 Academic Qualifications Summary
               </h2>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                 {faculty.qualifications.map((qual, idx) => (
                   <li key={idx} className="flex items-start gap-3">
-                    <span className="w-2 h-2 rounded-full bg-[#D4A72C] mt-1.5 flex-shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[#8DA654] mt-1.5 flex-shrink-0" />
                     <span>{qual}</span>
                   </li>
                 ))}
@@ -344,14 +344,14 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
               <div>
-                <h2 className="text-xl font-bold text-[#14532D]">
+                <h2 className="text-xl font-bold text-[#556830]">
                   Available Consultation Slots
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Live upcoming schedules posted by {faculty.name}.
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#14532D] border border-emerald-200">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-[#556830] border border-emerald-200">
                 {openSlotsCount} Open
               </span>
             </div>
@@ -367,7 +367,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
                 <p>{successMsg}</p>
                 <Link
                   href="/facultylink/student/requests"
-                  className="inline-block text-[#14532D] font-bold underline"
+                  className="inline-block text-[#556830] font-bold underline"
                 >
                   View in My Academic Support →
                 </Link>
@@ -392,7 +392,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
                           isUnavailable
                             ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed opacity-75"
                             : selectedSlotId === slot.id
-                            ? "bg-emerald-50/70 border-[#14532D] text-emerald-950 font-semibold cursor-pointer"
+                            ? "bg-emerald-50/70 border-[#556830] text-emerald-950 font-semibold cursor-pointer"
                             : "border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer"
                         }`}
                       >
@@ -403,7 +403,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
                             disabled={isUnavailable}
                             checked={!isUnavailable && selectedSlotId === slot.id}
                             onChange={() => setSelectedSlotId(slot.id)}
-                            className="text-[#14532D] focus:ring-[#14532D]"
+                            className="text-[#556830] focus:ring-[#556830]"
                           />
                           <div>
                             <div className="text-xs font-bold">
@@ -450,7 +450,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
                     <select
                       value={selectedTopic}
                       onChange={(e) => setSelectedTopic(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#556830]"
                     >
                       {(topicOptions.length > 0 ? topicOptions : [faculty.department]).map((t) => (
                         <option key={t} value={t}>
@@ -470,7 +470,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Briefly describe what you need help with..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#556830]"
                     />
                   </div>
                 </>
@@ -479,7 +479,7 @@ export default function PublicFacultyProfileClient({ facultyId }: { facultyId: s
               <button
                 type="submit"
                 disabled={submitting || openSlotsCount === 0}
-                className="cursor-pointer w-full py-3 px-4 rounded-xl bg-[#14532D] hover:bg-[#0d381e] text-white text-xs font-bold transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="cursor-pointer w-full py-3 px-4 rounded-xl bg-[#556830] hover:bg-[#52642D] text-white text-xs font-bold transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {!currentUser
                   ? "Sign In as Student to Request Support"

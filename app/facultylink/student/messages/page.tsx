@@ -155,7 +155,7 @@ function StudentMessagesInner() {
       <div className="space-y-6">
         {/* Top Header Block */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             MESSAGES
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -190,7 +190,7 @@ function StudentMessagesInner() {
                   <p>No active conversations. Completed, declined, and cancelled requests are removed automatically.</p>
                   <Link
                     href="/facultylink/student/find-faculty"
-                    className="inline-block text-[#14532D] font-bold hover:underline"
+                    className="inline-block text-[#556830] font-bold hover:underline"
                   >
                     Find a faculty member to book a consultation →
                   </Link>
@@ -206,14 +206,14 @@ function StudentMessagesInner() {
                       onClick={() => handleSelectConversation(conv)}
                       className={`cursor-pointer w-full p-4 text-left transition flex items-start gap-3 ${
                         isSelected
-                          ? "bg-emerald-50/70 border-l-4 border-[#0d381e]"
+                          ? "bg-emerald-50/70 border-l-4 border-[#52642D]"
                           : hasUnread
                           ? "bg-amber-50/40 hover:bg-amber-50/70"
                           : "hover:bg-gray-50"
                       }`}
                     >
                       <div className="relative flex-shrink-0">
-                        <div className="w-10 h-10 rounded-xl bg-[#0d381e] text-white font-bold text-xs flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-xl bg-[#52642D] text-white font-bold text-xs flex items-center justify-center">
                           {toInitials(conv.facultyName)}
                         </div>
                         {hasUnread && (
@@ -232,7 +232,7 @@ function StudentMessagesInner() {
                             {conv.lastTime}
                           </span>
                         </div>
-                        <div className="text-[11px] font-semibold text-[#14532D] truncate mt-0.5">
+                        <div className="text-[11px] font-semibold text-[#556830] truncate mt-0.5">
                           {conv.requestId} &bull; {conv.topic}
                         </div>
                         <div className="flex items-center justify-between gap-2 mt-1">
@@ -246,7 +246,7 @@ function StudentMessagesInner() {
                           {hasUnread && (
                             <span
                               title="Unread message"
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#0d381e] text-white text-[10px] font-bold flex-shrink-0"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#52642D] text-white text-[10px] font-bold flex-shrink-0"
                             >
                               <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path
@@ -274,7 +274,7 @@ function StudentMessagesInner() {
               <>
                 <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#0d381e] text-white font-bold text-xs flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#52642D] text-white font-bold text-xs flex items-center justify-center">
                       {toInitials(activeConversation.facultyName)}
                     </div>
                     <div>
@@ -288,7 +288,7 @@ function StudentMessagesInner() {
                   </div>
                   <Link
                     href="/facultylink/student/requests"
-                    className="px-3.5 py-1.5 rounded-xl border border-emerald-200 text-[#14532D] text-xs font-semibold hover:bg-emerald-50 transition"
+                    className="px-3.5 py-1.5 rounded-xl border border-emerald-200 text-[#556830] text-xs font-semibold hover:bg-emerald-50 transition"
                   >
                     View Request
                   </Link>
@@ -316,7 +316,7 @@ function StudentMessagesInner() {
                           <div
                             className={`max-w-[78%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-2xs ${
                               isStudent
-                                ? "bg-[#0d381e] text-white rounded-br-sm"
+                                ? "bg-[#52642D] text-white rounded-br-sm"
                                 : "bg-white border border-gray-200 text-gray-800 rounded-bl-sm"
                             }`}
                           >
@@ -342,12 +342,12 @@ function StudentMessagesInner() {
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     placeholder={`Type your message as ${studentName}...`}
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   />
                   <button
                     type="submit"
                     disabled={!inputMessage.trim() || sending}
-                    className="px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] transition disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] transition disabled:opacity-50"
                   >
                     {sending ? "Sending..." : "Send"}
                   </button>

@@ -58,7 +58,7 @@ export default function AdminFacultyDirectoryPage() {
       <div className="space-y-6">
         {/* Top Header Block */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             FACULTY DIRECTORY
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -104,7 +104,7 @@ export default function AdminFacultyDirectoryPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedFacultyId(fac.id)}
-                      className="cursor-pointer w-12 h-12 rounded-xl bg-[#0d381e] text-white flex items-center justify-center font-bold text-sm shadow-2xs flex-shrink-0 hover:bg-[#14532D] transition"
+                      className="cursor-pointer w-12 h-12 rounded-xl bg-[#52642D] text-white flex items-center justify-center font-bold text-sm shadow-2xs flex-shrink-0 hover:bg-[#556830] transition"
                       title="Inspect full faculty profile"
                     >
                       {toInitials(fac.name)}
@@ -115,7 +115,7 @@ export default function AdminFacultyDirectoryPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedFacultyId(fac.id)}
-                          className="cursor-pointer text-sm font-bold text-gray-900 hover:text-[#14532D] hover:underline text-left"
+                          className="cursor-pointer text-sm font-bold text-gray-900 hover:text-[#556830] hover:underline text-left"
                         >
                           {fac.name}
                         </button>
@@ -178,7 +178,7 @@ export default function AdminFacultyDirectoryPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedFacultyId(fac.id)}
-                      className="cursor-pointer px-4 py-2 rounded-xl bg-[#0d381e] text-white text-xs font-semibold hover:bg-[#14532D] transition shadow-2xs"
+                      className="cursor-pointer px-4 py-2 rounded-xl bg-[#52642D] text-white text-xs font-semibold hover:bg-[#556830] transition shadow-2xs"
                     >
                       Review Profile
                     </button>
@@ -230,11 +230,11 @@ export default function AdminFacultyDirectoryPage() {
               {/* Modal Header */}
               <div className="px-6 py-5 border-b border-gray-100 flex items-start justify-between gap-4 bg-gray-50/50">
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-14 h-14 rounded-2xl bg-[#0d381e] text-white font-extrabold text-lg flex items-center justify-center border-2 border-[#D4A72C] flex-shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-[#52642D] text-white font-extrabold text-lg flex items-center justify-center border-2 border-[#B9CA96] flex-shrink-0">
                     {toInitials(selectedFaculty.name)}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#14532D]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#556830]">
                       Faculty Profile Review
                     </div>
                     <h2 className="text-xl font-extrabold text-gray-900 truncate">
@@ -358,7 +358,7 @@ export default function AdminFacultyDirectoryPage() {
                         {subjects.map((s, idx) => (
                           <span
                             key={idx}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#14532D] border border-emerald-200 text-xs font-semibold"
+                            className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#556830] border border-emerald-200 text-xs font-semibold"
                           >
                             {s}
                           </span>
@@ -399,7 +399,7 @@ export default function AdminFacultyDirectoryPage() {
                     <ul className="space-y-1.5 text-xs text-gray-700">
                       {qualifications.map((q, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4A72C] mt-1.5 flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8DA654] mt-1.5 flex-shrink-0" />
                           <span>{q}</span>
                         </li>
                       ))}
@@ -457,7 +457,7 @@ export default function AdminFacultyDirectoryPage() {
                         className={`cursor-pointer px-4 py-2 rounded-xl text-xs font-bold disabled:opacity-60 transition ${
                           isPublic
                             ? "border border-red-200 bg-white text-red-600 hover:bg-red-50"
-                            : "bg-[#0d381e] text-white hover:bg-[#14532D]"
+                            : "bg-[#52642D] text-white hover:bg-[#556830]"
                         }`}
                       >
                         {isPublic ? "Hide Profile" : "Show Profile"}
@@ -489,7 +489,7 @@ export default function AdminFacultyDirectoryPage() {
                             `${selectedFaculty.name} approved and published to Find Faculty!`
                           )
                         }
-                        className="cursor-pointer px-4 py-2 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] disabled:opacity-60 transition"
+                        className="cursor-pointer px-4 py-2 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] disabled:opacity-60 transition"
                       >
                         {savingAction ? "Saving..." : "Approve & Show Profile"}
                       </button>

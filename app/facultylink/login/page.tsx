@@ -279,11 +279,11 @@ function LoginForm() {
       {referencedFaculty && (
         <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 shadow-sm animate-in fade-in">
           <div className="flex items-start gap-3">
-            <span className="w-6 h-6 rounded-full bg-[#14532D] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+            <span className="w-6 h-6 rounded-full bg-[#556830] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
               ✓
             </span>
             <div className="text-xs">
-              <span className="font-bold text-[#14532D] uppercase tracking-wider block mb-1">
+              <span className="font-bold text-[#556830] uppercase tracking-wider block mb-1">
                 Preserved Consultation Schedule
               </span>
               <p className="text-slate-700">
@@ -305,11 +305,11 @@ function LoginForm() {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
         {/* Top Gold Accent */}
         <div className="flex items-center gap-2 mb-6">
-          <div className="w-8 h-8 rounded-lg bg-[#14532D] text-white flex items-center justify-center font-black text-sm border border-[#D4A72C]">
+          <div className="w-8 h-8 rounded-lg bg-[#556830] text-white flex items-center justify-center font-black text-sm border border-[#B9CA96]">
             FL
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-[#14532D] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-[#556830] tracking-tight">
               Sign In to FacultyLink
             </h1>
             <span className="text-xs text-slate-500 font-medium">
@@ -320,10 +320,10 @@ function LoginForm() {
 
         {loginSuccessUser ? (
           <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center animate-in fade-in">
-            <div className="w-12 h-12 rounded-full bg-[#14532D] text-white flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+            <div className="w-12 h-12 rounded-full bg-[#556830] text-white flex items-center justify-center mx-auto mb-3 text-xl font-bold">
               ✓
             </div>
-            <h2 className="text-lg font-bold text-[#14532D] mb-1">
+            <h2 className="text-lg font-bold text-[#556830] mb-1">
               Welcome, {loginSuccessUser.name}!
             </h2>
             <p className="text-xs text-slate-600 mb-4 capitalize">
@@ -343,7 +343,7 @@ function LoginForm() {
                   onClick={() => setRole("student")}
                   className={`py-2 text-xs font-bold rounded-lg transition-all ${
                     role === "student"
-                      ? "bg-white text-[#14532D] shadow-sm border border-slate-200"
+                      ? "bg-white text-[#556830] shadow-sm border border-slate-200"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -354,7 +354,7 @@ function LoginForm() {
                   onClick={() => setRole("faculty")}
                   className={`py-2 text-xs font-bold rounded-lg transition-all ${
                     role === "faculty"
-                      ? "bg-white text-[#14532D] shadow-sm border border-slate-200"
+                      ? "bg-white text-[#556830] shadow-sm border border-slate-200"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -365,7 +365,7 @@ function LoginForm() {
                   onClick={() => setRole("admin")}
                   className={`py-2 text-xs font-bold rounded-lg transition-all ${
                     role === "admin"
-                      ? "bg-white text-[#14532D] shadow-sm border border-slate-200"
+                      ? "bg-white text-[#556830] shadow-sm border border-slate-200"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -389,12 +389,12 @@ function LoginForm() {
                 }}
                 placeholder={
                   role === "student"
-                    ? "student@chmsu.edu.ph or 2023-XXXXX"
+                    ? "student@university.edu or 2023-XXXXX"
                     : role === "faculty"
-                    ? "faculty@chmsu.edu.ph"
-                    : "admin@chmsu.edu.ph"
+                    ? "faculty@university.edu"
+                    : "admin@university.edu"
                 }
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] transition-all ${
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] transition-all ${
                   errors.email ? "border-red-500 bg-red-50/30" : "border-slate-300"
                 }`}
               />
@@ -413,7 +413,7 @@ function LoginForm() {
                     type="button"
                     disabled={sendingVerifyCode}
                     onClick={handleStartVerifyNow}
-                    className="px-3.5 py-2 rounded-lg bg-[#14532D] hover:bg-[#166534] text-white text-xs font-bold whitespace-nowrap transition disabled:opacity-60 cursor-pointer"
+                    className="px-3.5 py-2 rounded-lg bg-[#556830] hover:bg-[#667B3A] text-white text-xs font-bold whitespace-nowrap transition disabled:opacity-60 cursor-pointer"
                   >
                     {sendingVerifyCode ? "Sending..." : "Verify Now →"}
                   </button>
@@ -436,7 +436,7 @@ function LoginForm() {
                       setVerifyCodeError("");
                     }}
                     placeholder="• • • • • •"
-                    className="w-full text-center tracking-[0.45em] font-mono text-lg font-extrabold px-3 py-2 rounded-xl border border-emerald-300 bg-white text-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                    className="w-full text-center tracking-[0.45em] font-mono text-lg font-extrabold px-3 py-2 rounded-xl border border-emerald-300 bg-white text-[#556830] focus:outline-none focus:ring-2 focus:ring-[#556830]"
                   />
                   {verifyCodeError && (
                     <p className="text-[11px] text-red-600 font-medium">{verifyCodeError}</p>
@@ -446,7 +446,7 @@ function LoginForm() {
                       type="button"
                       disabled={sendingVerifyCode}
                       onClick={handleStartVerifyNow}
-                      className="text-[11px] font-semibold text-[#14532D] hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#556830] hover:underline cursor-pointer"
                     >
                       Resend Code
                     </button>
@@ -454,7 +454,7 @@ function LoginForm() {
                       type="button"
                       disabled={sendingVerifyCode}
                       onClick={handleConfirmVerifyNow}
-                      className="px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-bold transition disabled:opacity-60 cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#556830] hover:bg-[#667B3A] text-white text-xs font-bold transition disabled:opacity-60 cursor-pointer"
                     >
                       {sendingVerifyCode ? "Verifying..." : "Verify & Sign In →"}
                     </button>
@@ -480,7 +480,7 @@ function LoginForm() {
                     if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
                   }}
                   placeholder="••••••••"
-                  className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] transition-all ${
+                  className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] transition-all ${
                     errors.password ? "border-red-500 bg-red-50/30" : "border-slate-300"
                   }`}
                 />
@@ -512,7 +512,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-[#14532D] hover:bg-[#166534] active:bg-[#0f3d21] shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#D4A72C] disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-[#556830] hover:bg-[#667B3A] active:bg-[#445424] shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#8DA654] disabled:opacity-60"
             >
               {isSubmitting ? "Authenticating..." : "Sign In to Continue"}
             </button>
@@ -522,7 +522,7 @@ function LoginForm() {
               Don&apos;t have an account yet?{" "}
               <Link
                 href="/facultylink/register"
-                className="font-bold text-[#14532D] hover:underline"
+                className="font-bold text-[#556830] hover:underline"
               >
                 Create Account
               </Link>

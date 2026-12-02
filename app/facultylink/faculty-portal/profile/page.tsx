@@ -105,7 +105,7 @@ export default function FacultyProfilePage() {
       <div className="space-y-6">
         {/* Top Header Block matching Figma Screenshot 1 */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             MY PROFILE
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -138,7 +138,7 @@ export default function FacultyProfilePage() {
                   type="text"
                   value={displayName}
                   onChange={(e) => setCustomDisplayName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   required
                 />
               </div>
@@ -151,7 +151,7 @@ export default function FacultyProfilePage() {
                   rows={4}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] resize-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] resize-none leading-relaxed"
                   required
                 />
               </div>
@@ -164,7 +164,7 @@ export default function FacultyProfilePage() {
                   type="text"
                   value={subjectsTaught}
                   onChange={(e) => setSubjectsTaught(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   required
                 />
               </div>
@@ -177,7 +177,7 @@ export default function FacultyProfilePage() {
                   type="text"
                   value={expertise}
                   onChange={(e) => setExpertise(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   required
                 />
               </div>
@@ -190,7 +190,7 @@ export default function FacultyProfilePage() {
                   type="text"
                   value={qualifications}
                   onChange={(e) => setQualifications(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   required
                 />
               </div>
@@ -201,7 +201,7 @@ export default function FacultyProfilePage() {
                   id="showInDir"
                   checked={showInDirectory}
                   onChange={(e) => setShowInDirectory(e.target.checked)}
-                  className="w-4 h-4 text-[#14532D] rounded border-gray-300 focus:ring-[#14532D]"
+                  className="w-4 h-4 text-[#556830] rounded border-gray-300 focus:ring-[#556830]"
                 />
                 <label
                   htmlFor="showInDir"
@@ -214,7 +214,7 @@ export default function FacultyProfilePage() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] shadow-2xs transition"
+                  className="px-6 py-2.5 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] shadow-2xs transition"
                 >
                   Save Profile
                 </button>
@@ -224,13 +224,13 @@ export default function FacultyProfilePage() {
 
           {/* Right Column: Public Preview Card matching Screenshot 1 */}
           <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-gray-200 shadow-2xs">
-            <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-6">
+            <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-6">
               PUBLIC PREVIEW
             </div>
 
             <div className="text-center py-4 space-y-3">
               {/* Dark Green Square Avatar */}
-              <div className="w-16 h-16 rounded-2xl bg-[#0d381e] text-white font-bold text-xl mx-auto flex items-center justify-center shadow-2xs">
+              <div className="w-16 h-16 rounded-2xl bg-[#52642D] text-white font-bold text-xl mx-auto flex items-center justify-center shadow-2xs">
                 {initials}
               </div>
 

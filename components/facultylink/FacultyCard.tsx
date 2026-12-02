@@ -14,26 +14,26 @@ export default function FacultyCard({ faculty }: FacultyCardProps) {
       case "Available Today":
         return "bg-[#F4F7EC] text-[#556830] border-[#D4DFBC]";
       case "Available This Week":
-        return "bg-[#EBF5FD] text-[#3E8AD1] border-[#C5E2FA]";
+        return "bg-[#F4F7EC] text-[#667B3A] border-[#D4DFBC]";
       default:
-        return "bg-orange-50 text-[#C25E16] border-orange-200";
+        return "bg-amber-50 text-amber-800 border-amber-200";
     }
   };
 
   return (
     <div className="flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group">
-      {/* Top Olive + Orange Accent Bar */}
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#667B3A] to-[#EA7C2B]" />
+      {/* Top Olive Accent Bar */}
+      <div className="h-1.5 w-full bg-[#667B3A] group-hover:bg-[#52642D] transition-colors" />
 
       <div className="p-6 flex flex-col flex-1">
         {/* Header with Avatar & Availability Status */}
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-13 h-13 rounded-2xl bg-[#667B3A] text-white font-extrabold text-base flex items-center justify-center border-2 border-[#EA7C2B] shadow-sm flex-shrink-0">
+            <div className="w-13 h-13 rounded-2xl bg-[#667B3A] text-white font-extrabold text-base flex items-center justify-center border-2 border-[#B9CA96] shadow-sm flex-shrink-0">
               {faculty.avatarInitials}
             </div>
             <div>
-              <h3 className="font-extrabold text-lg text-[#556830] group-hover:text-[#667B3A] transition-colors leading-tight">
+              <h3 className="font-extrabold text-lg text-[#475827] group-hover:text-[#667B3A] transition-colors leading-tight">
                 {faculty.name}
               </h3>
               <p className="text-xs font-semibold text-slate-500 mt-0.5">
@@ -58,7 +58,7 @@ export default function FacultyCard({ faculty }: FacultyCardProps) {
           </span>
 
           <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600">
-            <span className="text-[#EA7C2B] font-bold">★ {faculty.rating.toFixed(1)}</span>
+            <span className="text-amber-500 font-bold">★ {faculty.rating.toFixed(1)}</span>
             <span className="text-slate-300">•</span>
             <span>{faculty.totalConsultations} Consults</span>
           </div>
@@ -106,7 +106,7 @@ export default function FacultyCard({ faculty }: FacultyCardProps) {
         {/* Action Button */}
         <Link
           href={`/facultylink/faculty/${faculty.id}`}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#667B3A] hover:bg-[#5B6E33] active:bg-[#52642D] shadow-sm hover:shadow transition-all group-hover:ring-2 group-hover:ring-[#EA7C2B]"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#667B3A] hover:bg-[#5B6E33] active:bg-[#52642D] shadow-sm hover:shadow transition-all group-hover:ring-2 group-hover:ring-[#B9CA96]"
         >
           <span>View Profile & Slots</span>
           <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

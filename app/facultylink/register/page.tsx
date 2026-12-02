@@ -190,11 +190,11 @@ export default function FacultyLinkRegisterPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
             {/* Header Identity */}
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#14532D] text-white flex items-center justify-center font-black text-base border-2 border-[#D4A72C]">
+              <div className="w-10 h-10 rounded-xl bg-[#556830] text-white flex items-center justify-center font-black text-base border-2 border-[#B9CA96]">
                 FL
               </div>
               <div>
-                <h1 className="text-2xl font-extrabold text-[#14532D] tracking-tight">
+                <h1 className="text-2xl font-extrabold text-[#556830] tracking-tight">
                   Create FacultyLink Account
                 </h1>
                 <span className="text-xs text-slate-500 font-medium">
@@ -207,11 +207,11 @@ export default function FacultyLinkRegisterPage() {
               <div className="p-6 sm:p-8 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-center animate-in fade-in space-y-5">
                 {!codeVerified ? (
                   <>
-                    <div className="w-14 h-14 rounded-full bg-[#14532D] text-white flex items-center justify-center mx-auto text-2xl font-bold shadow-sm">
+                    <div className="w-14 h-14 rounded-full bg-[#556830] text-white flex items-center justify-center mx-auto text-2xl font-bold shadow-sm">
                       ✉
                     </div>
                     <div>
-                      <h2 className="text-xl font-bold text-[#14532D]">
+                      <h2 className="text-xl font-bold text-[#556830]">
                         Check Your Email for Verification Code
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1 leading-relaxed">
@@ -295,7 +295,7 @@ export default function FacultyLinkRegisterPage() {
                             setVerificationError("");
                           }}
                           placeholder="• • • • • •"
-                          className="w-full text-center tracking-[0.5em] font-mono text-2xl font-extrabold px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#14532D] text-[#14532D] bg-slate-50/50"
+                          className="w-full text-center tracking-[0.5em] font-mono text-2xl font-extrabold px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#556830] text-[#556830] bg-slate-50/50"
                           required
                         />
                         {verificationError && (
@@ -307,7 +307,7 @@ export default function FacultyLinkRegisterPage() {
 
                       <button
                         type="submit"
-                        className="w-full py-3 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer"
+                        className="w-full py-3 rounded-xl bg-[#556830] hover:bg-[#667B3A] text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer"
                       >
                         Verify &amp; Activate Account →
                       </button>
@@ -328,7 +328,7 @@ export default function FacultyLinkRegisterPage() {
                             <div className="mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 space-y-1.5 animate-in fade-in">
                               <p>
                                 <strong>Offline Simulated Code:</strong>{" "}
-                                <span className="font-mono font-bold text-[#14532D] tracking-widest text-sm">
+                                <span className="font-mono font-bold text-[#556830] tracking-widest text-sm">
                                   {emailResult.verificationCode}
                                 </span>
                               </p>
@@ -354,7 +354,7 @@ export default function FacultyLinkRegisterPage() {
                       ✓
                     </div>
                     <div>
-                      <h2 className="text-xl font-bold text-[#14532D]">
+                      <h2 className="text-xl font-bold text-[#556830]">
                         Account Successfully Verified &amp; Activated!
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1 leading-relaxed">
@@ -412,14 +412,14 @@ export default function FacultyLinkRegisterPage() {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                       <Link
                         href={role === "student" ? "/facultylink/student" : "/facultylink/faculty-portal"}
-                        className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#14532D] hover:bg-[#166534] shadow-md transition-all text-center"
+                        className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#556830] hover:bg-[#667B3A] shadow-md transition-all text-center"
                       >
                         Enter {role === "student" ? "Student Portal" : "Faculty Workspace"} Directly →
                       </Link>
                       <Link
                         href={`/facultylink/login?role=${role}&email=${encodeURIComponent(email.trim())}`}
                         onClick={() => clearDemoUser()}
-                        className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-[#14532D] bg-white border border-slate-300 hover:bg-slate-50 transition-colors text-center"
+                        className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-[#556830] bg-white border border-slate-300 hover:bg-slate-50 transition-colors text-center"
                       >
                         Go to Sign In
                       </Link>
@@ -440,7 +440,7 @@ export default function FacultyLinkRegisterPage() {
                       onClick={() => setRole("student")}
                       className={`py-2 text-xs font-bold rounded-lg transition-all ${
                         role === "student"
-                          ? "bg-white text-[#14532D] shadow-sm border border-slate-200"
+                          ? "bg-white text-[#556830] shadow-sm border border-slate-200"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
@@ -451,7 +451,7 @@ export default function FacultyLinkRegisterPage() {
                       onClick={() => setRole("faculty")}
                       className={`py-2 text-xs font-bold rounded-lg transition-all ${
                         role === "faculty"
-                          ? "bg-white text-[#14532D] shadow-sm border border-slate-200"
+                          ? "bg-white text-[#556830] shadow-sm border border-slate-200"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
@@ -475,7 +475,7 @@ export default function FacultyLinkRegisterPage() {
                         if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: "" }));
                       }}
                       placeholder="e.g. Maria Santos"
-                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] ${
                         errors.fullName ? "border-red-500 bg-red-50/30" : "border-slate-300"
                       }`}
                     />
@@ -497,7 +497,7 @@ export default function FacultyLinkRegisterPage() {
                         if (errors.idNumber) setErrors((prev) => ({ ...prev, idNumber: "" }));
                       }}
                       placeholder={role === "student" ? "e.g. 2023-01452" : "e.g. FAC-0084"}
-                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] ${
                         errors.idNumber ? "border-red-500 bg-red-50/30" : "border-slate-300"
                       }`}
                     />
@@ -520,8 +520,8 @@ export default function FacultyLinkRegisterPage() {
                       setEmail(e.target.value);
                       if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
                     }}
-                    placeholder="name@chmsu.edu.ph"
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] ${
+                    placeholder="name@university.edu"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] ${
                       errors.email ? "border-red-500 bg-red-50/30" : "border-slate-300"
                     }`}
                   />
@@ -537,7 +537,7 @@ export default function FacultyLinkRegisterPage() {
                     id="reg-dept"
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]"
                   >
                     <option value="College of Computer Studies">College of Computer Studies</option>
                     <option value="College of Education">College of Education</option>
@@ -564,7 +564,7 @@ export default function FacultyLinkRegisterPage() {
                         if (errors.facultySubjects) setErrors((prev) => ({ ...prev, facultySubjects: "" }));
                       }}
                       placeholder="e.g. Web Development, Database Systems, Data Structures"
-                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] ${
                         errors.facultySubjects ? "border-red-500 bg-red-50/30" : "border-slate-300"
                       }`}
                     />
@@ -591,7 +591,7 @@ export default function FacultyLinkRegisterPage() {
                           if (errors.password) setErrors((prev) => ({ ...prev, password: "" }));
                         }}
                         placeholder="Min. 6 characters"
-                        className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] ${
+                        className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] ${
                           errors.password ? "border-red-500 bg-red-50/30" : "border-slate-300"
                         }`}
                       />
@@ -632,7 +632,7 @@ export default function FacultyLinkRegisterPage() {
                           if (errors.confirmPassword) setErrors((prev) => ({ ...prev, confirmPassword: "" }));
                         }}
                         placeholder="Re-enter password"
-                        className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] ${
+                        className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] ${
                           errors.confirmPassword ? "border-red-500 bg-red-50/30" : "border-slate-300"
                         }`}
                       />
@@ -663,7 +663,7 @@ export default function FacultyLinkRegisterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#14532D] hover:bg-[#166534] active:bg-[#0f3d21] shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#D4A72C] disabled:opacity-60 mt-2"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#556830] hover:bg-[#667B3A] active:bg-[#445424] shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#8DA654] disabled:opacity-60 mt-2"
                 >
                   {isSubmitting ? "Creating Account..." : "Register Account"}
                 </button>
@@ -673,7 +673,7 @@ export default function FacultyLinkRegisterPage() {
                   Already have an account?{" "}
                   <Link
                     href="/facultylink/login"
-                    className="font-bold text-[#14532D] hover:underline"
+                    className="font-bold text-[#556830] hover:underline"
                   >
                     Sign In
                   </Link>

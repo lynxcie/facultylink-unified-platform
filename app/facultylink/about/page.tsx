@@ -10,25 +10,25 @@ export default function FacultyLinkAboutPage() {
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-14">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#14532D] transition-colors">
+          <Link href="/" className="hover:text-[#556830] transition-colors">
             Mother Dashboard
           </Link>
           <span>/</span>
-          <Link href="/facultylink" className="hover:text-[#14532D] transition-colors">
+          <Link href="/facultylink" className="hover:text-[#556830] transition-colors">
             FacultyLink
           </Link>
           <span>/</span>
-          <span className="text-[#14532D] font-bold">About System</span>
+          <span className="text-[#556830] font-bold">About System</span>
         </nav>
 
         {/* Section Title Banner */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-12 mb-10 overflow-hidden relative">
-          <div className="h-1.5 w-full bg-[#D4A72C] absolute top-0 left-0" />
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#14532D] text-xs font-semibold uppercase tracking-wider mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#D4A72C]" />
+          <div className="h-1.5 w-full bg-[#8DA654] absolute top-0 left-0" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#556830] text-xs font-semibold uppercase tracking-wider mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#8DA654]" />
             Academic Support Subsystem Overview
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#14532D] tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#556830] tracking-tight mb-4">
             About FacultyLink
           </h1>
           <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">
@@ -39,10 +39,10 @@ export default function FacultyLinkAboutPage() {
         {/* Core Purpose & Problem Statement */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-lg mb-4">
+            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-[#556830] flex items-center justify-center font-bold text-lg mb-4">
               🎯
             </div>
-            <h2 className="text-xl font-bold text-[#14532D] mb-3">
+            <h2 className="text-xl font-bold text-[#556830] mb-3">
               Purpose & Institutional Scope
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -54,7 +54,7 @@ export default function FacultyLinkAboutPage() {
             <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-lg mb-4">
               🤝
             </div>
-            <h2 className="text-xl font-bold text-[#14532D] mb-3">
+            <h2 className="text-xl font-bold text-[#556830] mb-3">
               Student-Faculty Connection
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -65,13 +65,13 @@ export default function FacultyLinkAboutPage() {
 
         {/* Key Functional Pillars */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-10 mb-10">
-          <h2 className="text-2xl font-bold text-[#14532D] mb-6">
+          <h2 className="text-2xl font-bold text-[#556830] mb-6">
             Key Platform Capabilities
           </h2>
 
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#14532D] text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#556830] text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
                 1
               </div>
               <div>
@@ -85,7 +85,7 @@ export default function FacultyLinkAboutPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#166534] text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#667B3A] text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
                 2
               </div>
               <div>
@@ -99,7 +99,7 @@ export default function FacultyLinkAboutPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#D4A72C] text-[#14532D] flex items-center justify-center font-bold text-sm flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#8DA654] text-[#556830] flex items-center justify-center font-bold text-sm flex-shrink-0">
                 3
               </div>
               <div>
@@ -115,7 +115,7 @@ export default function FacultyLinkAboutPage() {
         </div>
 
         {/* Unified Platform Banner */}
-        <div className="bg-emerald-950 text-white rounded-2xl p-8 border-l-4 border-[#D4A72C] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md mb-8">
+        <div className="bg-emerald-950 text-white rounded-2xl p-8 border-l-4 border-[#B9CA96] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md mb-8">
           <div className="space-y-1">
             <span className="text-xs uppercase tracking-widest text-[#D4A72C] font-semibold">
               Mother Dashboard Ecosystem
@@ -126,7 +126,7 @@ export default function FacultyLinkAboutPage() {
           </div>
           <Link
             href="/"
-            className="px-5 py-2.5 rounded-xl bg-white text-[#14532D] font-bold text-xs hover:bg-slate-100 transition-colors flex-shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-white text-[#556830] font-bold text-xs hover:bg-slate-100 transition-colors flex-shrink-0"
           >
             Go to Mother Dashboard
           </Link>
@@ -136,7 +136,7 @@ export default function FacultyLinkAboutPage() {
         <div className="text-center pt-4">
           <Link
             href="/facultylink/faculty"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#14532D] hover:bg-[#166534] shadow-md transition-colors"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-[#556830] hover:bg-[#667B3A] shadow-md transition-colors"
           >
             <span>Open Faculty Directory</span>
             <span>→</span>

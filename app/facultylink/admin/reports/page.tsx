@@ -193,7 +193,7 @@ export default function AdminReportsPage() {
     barClass: string;
     dotClass: string;
   }[] = [
-    { key: "Completed", color: "#14532D", barClass: "bg-[#14532D]", dotClass: "bg-[#14532D]" },
+    { key: "Completed", color: "#556830", barClass: "bg-[#556830]", dotClass: "bg-[#556830]" },
     { key: "Approved", color: "#10B981", barClass: "bg-emerald-500", dotClass: "bg-emerald-500" },
     { key: "Pending", color: "#F59E0B", barClass: "bg-amber-500", dotClass: "bg-amber-500" },
     {
@@ -387,14 +387,14 @@ export default function AdminReportsPage() {
   <style>
     * { box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; margin: 28px; font-size: 12px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #14532D; padding-bottom: 14px; margin-bottom: 18px; }
-    .brand-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #14532D; text-transform: uppercase; }
-    h1 { margin: 4px 0 4px; font-size: 22px; color: #0d381e; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #556830; padding-bottom: 14px; margin-bottom: 18px; }
+    .brand-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #556830; text-transform: uppercase; }
+    h1 { margin: 4px 0 4px; font-size: 22px; color: #52642D; }
     .meta { color: #4b5563; font-size: 11px; text-align: right; line-height: 1.5; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     .kpi { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; background: #f8fafc; }
     .kpi-label { font-size: 10px; color: #6b7280; text-transform: uppercase; font-weight: 700; }
-    .kpi-value { font-size: 20px; font-weight: 800; color: #14532D; margin-top: 2px; }
+    .kpi-value { font-size: 20px; font-weight: 800; color: #556830; margin-top: 2px; }
     .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .stat-pill { display: flex; justify-content: space-between; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; font-size: 11px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
@@ -411,7 +411,7 @@ export default function AdminReportsPage() {
 <body>
   <div class="header">
     <div>
-      <div class="brand-tag">CHMSU FacultyLink &bull; Academic Support Platform</div>
+      <div class="brand-tag">FacultyLink &bull; Academic Support Platform</div>
       <h1>Academic-Support Activity Report</h1>
       <div style="font-size:11px;color:#4b5563;">Filters: Status = <strong>${escapeHtml(statusFilter)}</strong> &bull; Faculty = <strong>${escapeHtml(facultyFilter)}</strong> &bull; Student = <strong>${escapeHtml(studentFilter)}</strong></div>
     </div>
@@ -484,7 +484,7 @@ export default function AdminReportsPage() {
         {/* Top Header Block with Export Actions */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+            <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
               REPORTS
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -500,7 +500,7 @@ export default function AdminReportsPage() {
             <button
               type="button"
               onClick={handleExportExcel}
-              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-emerald-200 text-[#14532D] text-xs font-bold hover:bg-emerald-50 transition shadow-2xs"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-emerald-200 text-[#556830] text-xs font-bold hover:bg-emerald-50 transition shadow-2xs"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -532,7 +532,7 @@ export default function AdminReportsPage() {
             <button
               type="button"
               onClick={() => handlePrintOrPdf("print")}
-              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] transition shadow-2xs"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] transition shadow-2xs"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -562,7 +562,7 @@ export default function AdminReportsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-48 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] shadow-2xs"
+              className="w-48 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] shadow-2xs"
             >
               <option value="All">All</option>
               <option value="Approved">Approved</option>
@@ -583,7 +583,7 @@ export default function AdminReportsPage() {
             <select
               value={facultyFilter}
               onChange={(e) => setFacultyFilter(e.target.value)}
-              className="w-52 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] shadow-2xs"
+              className="w-52 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] shadow-2xs"
             >
               <option value="All">All Faculty</option>
               {facultyOptions.map((name) => (
@@ -601,7 +601,7 @@ export default function AdminReportsPage() {
             <select
               value={studentFilter}
               onChange={(e) => setStudentFilter(e.target.value)}
-              className="w-52 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] shadow-2xs"
+              className="w-52 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] shadow-2xs"
             >
               <option value="All">All Students</option>
               {studentOptions.map((name) => (
@@ -630,7 +630,7 @@ export default function AdminReportsPage() {
         {/* 4 Live KPI Summary Cards (connected to MySQL users + consultations) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
@@ -640,7 +640,7 @@ export default function AdminReportsPage() {
                 {filteredRequests.length}
               </div>
               <div className="text-xs text-gray-500 font-medium">
-                Consultations · <span className="text-[#14532D] font-bold">{completionRate}% done</span>
+                Consultations · <span className="text-[#556830] font-bold">{completionRate}% done</span>
               </div>
             </div>
           </div>
@@ -665,7 +665,7 @@ export default function AdminReportsPage() {
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-2xs flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 14l9-5-9-5-9 5 9 5z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -717,7 +717,7 @@ export default function AdminReportsPage() {
                   Live proportion of consultation requests across every workflow stage
                 </p>
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#14532D] border border-emerald-200">
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#556830] border border-emerald-200">
                 {filteredRequests.length} total
               </span>
             </div>
@@ -809,7 +809,7 @@ export default function AdminReportsPage() {
               </p>
 
               <div className="flex items-end gap-3 mt-4">
-                <div className="text-5xl font-extrabold text-[#14532D] tracking-tight leading-none">
+                <div className="text-5xl font-extrabold text-[#556830] tracking-tight leading-none">
                   {averageRating}
                 </div>
                 <div className="pb-1">
@@ -842,7 +842,7 @@ export default function AdminReportsPage() {
                       <div className="flex-1 bg-gray-100 h-2.5 rounded-full overflow-hidden">
                         {count > 0 && (
                           <div
-                            className="bg-[#D4A72C] h-full rounded-full transition-all duration-300"
+                            className="bg-[#8DA654] h-full rounded-full transition-all duration-300"
                             style={{ width: `${Math.max(pct, 8)}%` }}
                           />
                         )}
@@ -877,7 +877,7 @@ export default function AdminReportsPage() {
               </div>
               <div className="flex items-center gap-3 text-[10px] font-semibold text-gray-500">
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#14532D]" /> Completed
+                  <span className="w-2 h-2 rounded-full bg-[#556830]" /> Completed
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-amber-400" /> Active
@@ -911,7 +911,7 @@ export default function AdminReportsPage() {
                         </span>
                         <div className="flex items-center gap-2 flex-shrink-0">
                           {avgFacRating && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#855d04] border border-[#D4A72C]/40">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#855d04] border border-[#B9CA96]/40">
                               ★ {avgFacRating}
                             </span>
                           )}
@@ -927,7 +927,7 @@ export default function AdminReportsPage() {
                         >
                           {fac.completed > 0 && (
                             <div
-                              className="bg-[#14532D] h-full"
+                              className="bg-[#556830] h-full"
                               style={{ width: `${completedPct}%` }}
                               title={`Completed: ${fac.completed}`}
                             />
@@ -986,7 +986,7 @@ export default function AdminReportsPage() {
                           <span className="font-semibold text-gray-800 truncate">
                             {item.topic}
                           </span>
-                          <span className="font-bold text-[#14532D]">{item.count}</span>
+                          <span className="font-bold text-[#556830]">{item.count}</span>
                         </div>
                         <div className="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
                           <div
@@ -1012,7 +1012,7 @@ export default function AdminReportsPage() {
                           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs"
                         >
                           <span className="font-bold text-gray-800">{st.name}</span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-[#14532D]">
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-[#556830]">
                             {st.total} total · {st.completed} done
                           </span>
                         </div>
@@ -1079,7 +1079,7 @@ export default function AdminReportsPage() {
                             req.status === "Approved"
                               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                               : req.status === "Completed"
-                              ? "bg-emerald-50 text-[#14532D] border-emerald-300"
+                              ? "bg-emerald-50 text-[#556830] border-emerald-300"
                               : req.status === "Pending"
                               ? "bg-amber-50 text-amber-800 border-amber-200"
                               : req.status === "Alternative Time Proposed"
@@ -1094,7 +1094,7 @@ export default function AdminReportsPage() {
                       </td>
                       <td className="py-4 px-5 text-xs text-center whitespace-nowrap">
                         {req.feedback ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-[#855d04] border border-[#D4A72C]/40 font-bold text-[11px]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-[#855d04] border border-[#B9CA96]/40 font-bold text-[11px]">
                             ★ {req.feedback.rating}/5
                           </span>
                         ) : (

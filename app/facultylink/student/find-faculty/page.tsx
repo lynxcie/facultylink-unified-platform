@@ -297,7 +297,7 @@ export default function FindFacultyStudentPage() {
       <div className="space-y-8">
         {/* Top Header Block */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             FIND FACULTY
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -310,7 +310,7 @@ export default function FindFacultyStudentPage() {
 
         {/* Directory Sub-heading */}
         <div className="pt-2">
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-0.5">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-0.5">
             PUBLIC FACULTY DIRECTORY
           </div>
           <h2 className="text-2xl font-bold text-gray-900">
@@ -342,7 +342,7 @@ export default function FindFacultyStudentPage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search name, subject, or expertise"
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50/70 border border-gray-200 rounded-xl text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:bg-white transition"
+                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50/70 border border-gray-200 rounded-xl text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#556830] focus:bg-white transition"
                 />
               </div>
             </div>
@@ -355,7 +355,7 @@ export default function FindFacultyStudentPage() {
               <select
                 value={selectedSubject}
                 onChange={(e) => setSelectedSubject(e.target.value)}
-                className="w-full px-3 py-2.5 bg-gray-50/70 border border-gray-200 rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:bg-white transition"
+                className="w-full px-3 py-2.5 bg-gray-50/70 border border-gray-200 rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#556830] focus:bg-white transition"
               >
                 {subjectsList.map((subj) => (
                   <option key={subj} value={subj}>
@@ -373,7 +373,7 @@ export default function FindFacultyStudentPage() {
               <select
                 value={selectedAvailability}
                 onChange={(e) => setSelectedAvailability(e.target.value)}
-                className="w-full px-3 py-2.5 bg-gray-50/70 border border-gray-200 rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:bg-white transition"
+                className="w-full px-3 py-2.5 bg-gray-50/70 border border-gray-200 rounded-xl text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#556830] focus:bg-white transition"
               >
                 <option value="Any availability">Any availability</option>
                 <option value="Available this week">Available this week</option>
@@ -386,7 +386,7 @@ export default function FindFacultyStudentPage() {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-xs font-semibold text-[#14532D] hover:underline whitespace-nowrap"
+                className="text-xs font-semibold text-[#556830] hover:underline whitespace-nowrap"
               >
                 Clear filters
               </button>
@@ -400,14 +400,14 @@ export default function FindFacultyStudentPage() {
             Showing <strong className="text-gray-800">{filteredFaculty.length}</strong> faculty profiles
           </span>
           {(searchTerm || selectedSubject !== "All subjects" || selectedAvailability !== "Any availability") && (
-            <span className="text-[#14532D] font-medium">Filters active</span>
+            <span className="text-[#556830] font-medium">Filters active</span>
           )}
         </div>
 
         {/* Faculty Cards Grid matching Figma */}
         {filteredFaculty.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-gray-100 shadow-2xs">
-            <div className="w-12 h-12 rounded-full bg-emerald-50 text-[#14532D] mx-auto flex items-center justify-center mb-3">
+            <div className="w-12 h-12 rounded-full bg-emerald-50 text-[#556830] mx-auto flex items-center justify-center mb-3">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
@@ -418,7 +418,7 @@ export default function FindFacultyStudentPage() {
             </p>
             <button
               onClick={handleClearFilters}
-              className="mt-4 px-4 py-2 bg-[#0d381e] text-white text-xs font-semibold rounded-xl hover:bg-[#14532D] transition"
+              className="mt-4 px-4 py-2 bg-[#52642D] text-white text-xs font-semibold rounded-xl hover:bg-[#556830] transition"
             >
               Reset Filters
             </button>
@@ -436,7 +436,7 @@ export default function FindFacultyStudentPage() {
                   {/* Avatar and Header */}
                   <div className="flex items-start justify-between gap-2 mb-4">
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <div className="w-12 h-12 rounded-xl bg-[#0d381e] text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#52642D] text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
                         {faculty.avatarInitials}
                       </div>
                       <div className="min-w-0">
@@ -491,7 +491,7 @@ export default function FindFacultyStudentPage() {
                 <div className="pt-3 border-t border-gray-100 flex items-center gap-2">
                   <button
                     onClick={() => handleOpenRequestModal(faculty)}
-                    className="flex-1 py-2.5 px-3 bg-[#0d381e] text-white rounded-xl text-xs font-semibold hover:bg-[#14532D] shadow-xs transition text-center"
+                    className="flex-1 py-2.5 px-3 bg-[#52642D] text-white rounded-xl text-xs font-semibold hover:bg-[#556830] shadow-xs transition text-center"
                   >
                     Request Support
                   </button>
@@ -515,7 +515,7 @@ export default function FindFacultyStudentPage() {
           <div className="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-gray-100 animate-in fade-in zoom-in-95 my-8">
             <div className="flex items-start justify-between pb-4 border-b border-gray-100">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-[#0d381e] text-white flex items-center justify-center font-bold text-base shadow-xs">
+                <div className="w-12 h-12 rounded-xl bg-[#52642D] text-white flex items-center justify-center font-bold text-base shadow-xs">
                   {activeFacultyModal.avatarInitials}
                 </div>
                 <div>
@@ -684,7 +684,7 @@ export default function FindFacultyStudentPage() {
                   <button
                     type="button"
                     onClick={() => handleOpenRequestModal(activeFacultyModal)}
-                    className="px-5 py-2.5 text-xs font-bold text-white bg-[#0d381e] hover:bg-[#14532D] rounded-xl shadow-xs transition"
+                    className="px-5 py-2.5 text-xs font-bold text-white bg-[#52642D] hover:bg-[#556830] rounded-xl shadow-xs transition"
                   >
                     Request Support →
                   </button>
@@ -741,7 +741,7 @@ export default function FindFacultyStudentPage() {
                                 disabled={isUnavailable}
                                 checked={!isUnavailable && selectedSlotIndex === idx}
                                 onChange={() => setSelectedSlotIndex(idx)}
-                                className="text-[#14532D] focus:ring-[#14532D]"
+                                className="text-[#556830] focus:ring-[#556830]"
                               />
                               <div>
                                 <span className="text-xs font-bold">
@@ -792,7 +792,7 @@ export default function FindFacultyStudentPage() {
                               name="slotIndex"
                               checked={selectedSlotIndex === idx}
                               onChange={() => setSelectedSlotIndex(idx)}
-                              className="text-[#14532D] focus:ring-[#14532D]"
+                              className="text-[#556830] focus:ring-[#556830]"
                             />
                             <div>
                               <span className="text-xs font-bold">{slot.day}</span>
@@ -821,7 +821,7 @@ export default function FindFacultyStudentPage() {
                     required
                     value={requestTopic}
                     onChange={(e) => setRequestTopic(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+                    className="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]"
                   >
                     {getFacultyTopicOptions(activeFacultyModal).map((topicOption) => (
                       <option key={topicOption} value={topicOption}>
@@ -845,7 +845,7 @@ export default function FindFacultyStudentPage() {
                     value={requestNotes}
                     onChange={(e) => setRequestNotes(e.target.value)}
                     placeholder="Briefly explain what you need help with or would like to clarify on this subject..."
-                    className="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:bg-white"
+                    className="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#556830] focus:bg-white"
                   />
                 </div>
 
@@ -869,7 +869,7 @@ export default function FindFacultyStudentPage() {
                       (liveFacultySlots.length === 0 &&
                         activeFacultyModal.consultationSlots.length === 0)
                     }
-                    className="px-5 py-2.5 text-xs font-bold text-white bg-[#0d381e] hover:bg-[#14532D] rounded-xl shadow-xs transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-5 py-2.5 text-xs font-bold text-white bg-[#52642D] hover:bg-[#556830] rounded-xl shadow-xs transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isBooking ? "Submitting..." : "Confirm Academic Support Request"}
                   </button>

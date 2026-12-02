@@ -94,7 +94,7 @@ export default function FacultyDashboardPage() {
         {/* Top Hero Banner matching Figma Screenshot 9 */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+            <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
               FACULTY DASHBOARD
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -108,7 +108,7 @@ export default function FacultyDashboardPage() {
           <div>
             <Link
               href="/facultylink/faculty-portal/consultations"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs sm:text-sm font-semibold hover:bg-[#14532D] shadow-sm transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-xs sm:text-sm font-semibold hover:bg-[#556830] shadow-sm transition"
             >
               <span>Review Requests</span>
             </Link>
@@ -119,7 +119,7 @@ export default function FacultyDashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: Pending */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -141,7 +141,7 @@ export default function FacultyDashboardPage() {
 
           {/* Card 2: Upcoming */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -163,7 +163,7 @@ export default function FacultyDashboardPage() {
 
           {/* Card 3: Messages */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -185,7 +185,7 @@ export default function FacultyDashboardPage() {
 
           {/* Card 4: Completed */}
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-2xs flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#14532D] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#556830] flex items-center justify-center flex-shrink-0">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
@@ -212,7 +212,7 @@ export default function FacultyDashboardPage() {
                 </h3>
                 <Link
                   href="/facultylink/faculty-portal/consultations"
-                  className="text-xs font-semibold text-[#14532D] hover:underline"
+                  className="text-xs font-semibold text-[#556830] hover:underline"
                 >
                   View all
                 </Link>
@@ -247,14 +247,14 @@ export default function FacultyDashboardPage() {
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-[#14532D]">{req.id}</span>
+                          <span className="text-xs font-bold text-[#556830]">{req.id}</span>
                           <span className="text-xs font-bold text-gray-900">{req.topic}</span>
                         </div>
                         <p className="text-xs text-gray-500 mt-0.5">{req.date} · {req.time}</p>
                       </div>
                       <Link
                         href="/facultylink/faculty-portal/consultations"
-                        className="px-3 py-1.5 bg-[#0d381e] text-white rounded-lg text-xs font-semibold hover:bg-[#14532D]"
+                        className="px-3 py-1.5 bg-[#52642D] text-white rounded-lg text-xs font-semibold hover:bg-[#556830]"
                       >
                         Review
                       </Link>
@@ -268,7 +268,7 @@ export default function FacultyDashboardPage() {
               <span>Automatic sync with student portal</span>
               <Link
                 href="/facultylink/faculty-portal/consultations"
-                className="text-[#14532D] font-semibold hover:underline"
+                className="text-[#556830] font-semibold hover:underline"
               >
                 Open Consultation Manager →
               </Link>
@@ -321,7 +321,7 @@ export default function FacultyDashboardPage() {
               <span>Live consultation timeline</span>
               <Link
                 href="/facultylink/faculty-portal/consultations"
-                className="text-[#14532D] font-semibold hover:underline"
+                className="text-[#556830] font-semibold hover:underline"
               >
                 View all →
               </Link>
@@ -342,7 +342,7 @@ export default function FacultyDashboardPage() {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-2xs hover:shadow-md hover:border-emerald-200 transition group flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#0d381e] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#52642D] group-hover:text-white transition">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
                       strokeLinecap="round"
@@ -377,7 +377,7 @@ export default function FacultyDashboardPage() {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-2xs hover:shadow-md hover:border-emerald-200 transition group flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#0d381e] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#52642D] group-hover:text-white transition">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
                       strokeLinecap="round"
@@ -412,7 +412,7 @@ export default function FacultyDashboardPage() {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 shadow-2xs hover:shadow-md hover:border-emerald-200 transition group flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#0d381e] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-[#52642D] group-hover:text-white transition">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
                       strokeLinecap="round"

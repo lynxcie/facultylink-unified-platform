@@ -336,7 +336,7 @@ export default function FacultyLearningHubPage() {
       <div className="space-y-6">
         {/* Top Header Block matching Figma Screenshots 2, 3, 4 */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             LEARNING HUB
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -359,7 +359,7 @@ export default function FacultyLearningHubPage() {
             onClick={() => setActiveTab("materials")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "materials"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -369,7 +369,7 @@ export default function FacultyLearningHubPage() {
             onClick={() => setActiveTab("assessments")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "assessments"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -379,7 +379,7 @@ export default function FacultyLearningHubPage() {
             onClick={() => setActiveTab("submissions")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "submissions"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -393,7 +393,7 @@ export default function FacultyLearningHubPage() {
             {/* Left Column: Add / Edit learning material form */}
             <div
               className={`lg:col-span-6 bg-white rounded-2xl p-6 border shadow-2xs space-y-4 transition ${
-                editingResourceId ? "border-[#14532D] ring-2 ring-[#14532D]/15" : "border-gray-200"
+                editingResourceId ? "border-[#556830] ring-2 ring-[#556830]/15" : "border-gray-200"
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -402,7 +402,7 @@ export default function FacultyLearningHubPage() {
                     {editingResourceId ? "Edit learning material" : "Add learning material"}
                   </h3>
                   {editingResourceId && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-[#14532D] border border-emerald-200">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-[#556830] border border-emerald-200">
                       Editing
                     </span>
                   )}
@@ -434,7 +434,7 @@ export default function FacultyLearningHubPage() {
                     value={resTitle}
                     onChange={(e) => setResTitle(e.target.value)}
                     placeholder="e.g. Normalization Quick Guide"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -448,7 +448,7 @@ export default function FacultyLearningHubPage() {
                     value={resDesc}
                     onChange={(e) => setResDesc(e.target.value)}
                     placeholder="Brief description of the material..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] resize-none"
                   />
                 </div>
 
@@ -459,7 +459,7 @@ export default function FacultyLearningHubPage() {
                   <select
                     value={resSubject}
                     onChange={(e) => setResSubject(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   >
                     {resSubject && !facultyTopicOptions.includes(resSubject) && (
@@ -482,7 +482,7 @@ export default function FacultyLearningHubPage() {
                     onChange={(e) =>
                       setResType(e.target.value as "Reference link" | "Notes" | "Document")
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] bg-white"
                   >
                     <option value="Reference link">Reference link</option>
                     <option value="Notes">Notes</option>
@@ -507,7 +507,7 @@ export default function FacultyLearningHubPage() {
                         ? "https://..."
                         : "Optional — leave blank if not needed"
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required={resType === "Reference link"}
                   />
                 </div>
@@ -521,7 +521,7 @@ export default function FacultyLearningHubPage() {
                     onChange={(e) =>
                       setResStatus(e.target.value as "Draft" | "Published")
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] bg-white"
                   >
                     <option value="Draft">Draft</option>
                     <option value="Published">Published</option>
@@ -532,7 +532,7 @@ export default function FacultyLearningHubPage() {
                   <button
                     type="submit"
                     disabled={resSaving}
-                    className="cursor-pointer flex-1 py-2.5 px-4 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] disabled:opacity-60 shadow-2xs transition"
+                    className="cursor-pointer flex-1 py-2.5 px-4 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] disabled:opacity-60 shadow-2xs transition"
                   >
                     {resSaving
                       ? "Saving..."
@@ -574,7 +574,7 @@ export default function FacultyLearningHubPage() {
                         key={item.id}
                         className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
                           isEditing
-                            ? "border-[#14532D] bg-emerald-50/40 ring-2 ring-[#14532D]/15"
+                            ? "border-[#556830] bg-emerald-50/40 ring-2 ring-[#556830]/15"
                             : "border-gray-100 bg-gray-50/40"
                         }`}
                       >
@@ -602,7 +602,7 @@ export default function FacultyLearningHubPage() {
                             onClick={() => handleStartEditResource(item)}
                             className={`cursor-pointer px-2.5 py-1 rounded-lg border text-xs font-medium transition ${
                               isEditing
-                                ? "border-[#14532D] bg-[#0d381e] text-white"
+                                ? "border-[#556830] bg-[#52642D] text-white"
                                 : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
                             }`}
                           >
@@ -659,7 +659,7 @@ export default function FacultyLearningHubPage() {
                     value={asTitle}
                     onChange={(e) => setAsTitle(e.target.value)}
                     placeholder="e.g. Database Foundations Check"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -671,7 +671,7 @@ export default function FacultyLearningHubPage() {
                   <select
                     value={asSubject}
                     onChange={(e) => setAsSubject(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   >
                     {facultyTopicOptions.map((topic) => (
@@ -691,7 +691,7 @@ export default function FacultyLearningHubPage() {
                     value={asDesc}
                     onChange={(e) => setAsDesc(e.target.value)}
                     placeholder="Short description of what is covered..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] resize-none"
                   />
                 </div>
 
@@ -704,7 +704,7 @@ export default function FacultyLearningHubPage() {
                     value={asQuestion}
                     onChange={(e) => setAsQuestion(e.target.value)}
                     placeholder="Enter the knowledge check question"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -718,7 +718,7 @@ export default function FacultyLearningHubPage() {
                     value={choiceA}
                     onChange={(e) => setChoiceA(e.target.value)}
                     placeholder="First answer choice"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -732,7 +732,7 @@ export default function FacultyLearningHubPage() {
                     value={choiceB}
                     onChange={(e) => setChoiceB(e.target.value)}
                     placeholder="Second answer choice"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                     required
                   />
                 </div>
@@ -746,7 +746,7 @@ export default function FacultyLearningHubPage() {
                     value={choiceC}
                     onChange={(e) => setChoiceC(e.target.value)}
                     placeholder="Third answer choice"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830]"
                   />
                 </div>
 
@@ -759,7 +759,7 @@ export default function FacultyLearningHubPage() {
                     onChange={(e) =>
                       setCorrectChoice(e.target.value as "Choice A" | "Choice B" | "Choice C")
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#14532D]/20 focus:border-[#14532D] bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#556830]/20 focus:border-[#556830] bg-white"
                   >
                     <option value="Choice A">Choice A</option>
                     <option value="Choice B">Choice B</option>
@@ -771,7 +771,7 @@ export default function FacultyLearningHubPage() {
                   <button
                     type="submit"
                     disabled={asSaving}
-                    className="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] disabled:opacity-60 shadow-2xs transition"
+                    className="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] disabled:opacity-60 shadow-2xs transition"
                   >
                     {asSaving ? "Publishing..." : "Publish Assessment"}
                   </button>

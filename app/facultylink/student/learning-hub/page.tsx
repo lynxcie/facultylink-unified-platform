@@ -182,7 +182,7 @@ function LearningHubInner() {
       <div className="space-y-7">
         {/* Top Header Block */}
         <div>
-          <div className="text-[11px] font-bold tracking-wider text-[#14532D] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-wider text-[#556830] uppercase mb-1">
             LEARNING HUB
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
@@ -199,7 +199,7 @@ function LearningHubInner() {
             onClick={() => setActiveTab("resources")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "resources"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -209,7 +209,7 @@ function LearningHubInner() {
             onClick={() => setActiveTab("assessments")}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
               activeTab === "assessments"
-                ? "bg-[#0d381e] text-white shadow-xs"
+                ? "bg-[#52642D] text-white shadow-xs"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -230,7 +230,7 @@ function LearningHubInner() {
               <div className="pt-1">
                 <Link
                   href="/facultylink/student/find-faculty"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] transition"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] transition"
                 >
                   Find Faculty →
                 </Link>
@@ -245,7 +245,7 @@ function LearningHubInner() {
               >
                 <div>
                   {/* Category Type */}
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#14532D] mb-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#556830] mb-3">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path
                         strokeLinecap="round"
@@ -305,7 +305,7 @@ function LearningHubInner() {
               <div className="pt-1">
                 <Link
                   href="/facultylink/student/find-faculty"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d381e] text-white text-xs font-bold hover:bg-[#14532D] transition"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#52642D] text-white text-xs font-bold hover:bg-[#556830] transition"
                 >
                   Find Faculty →
                 </Link>
@@ -347,7 +347,7 @@ function LearningHubInner() {
 
                     <button
                       onClick={() => handleStartQuiz(assessment)}
-                      className="px-5 py-2.5 bg-[#0d381e] text-white rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#14532D] shadow-xs transition"
+                      className="px-5 py-2.5 bg-[#52642D] text-white rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#556830] shadow-xs transition"
                     >
                       {isCompleted ? "Try Again" : "Start Assessment"}
                     </button>
@@ -366,7 +366,7 @@ function LearningHubInner() {
           <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-gray-100 animate-in fade-in zoom-in-95 my-8 max-h-[85vh] flex flex-col">
             <div className="flex items-start justify-between pb-4 border-b border-gray-100">
               <div>
-                <span className="text-xs font-bold text-[#14532D] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#556830] uppercase tracking-wider">
                   {activeResourceModal.subject} · {activeResourceModal.type}
                 </span>
                 <h3 className="text-xl font-bold text-gray-900 mt-1">
@@ -468,7 +468,7 @@ function LearningHubInner() {
                         href={resolvedUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-semibold text-[#14532D] hover:underline truncate block"
+                        className="text-xs font-semibold text-[#556830] hover:underline truncate block"
                       >
                         {resolvedUrl}
                       </a>
@@ -477,7 +477,7 @@ function LearningHubInner() {
                       href={resolvedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d381e] hover:bg-[#14532D] text-white text-xs font-bold whitespace-nowrap transition shadow-2xs"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#52642D] hover:bg-[#556830] text-white text-xs font-bold whitespace-nowrap transition shadow-2xs"
                     >
                       Open External Link ↗
                     </a>
@@ -492,7 +492,7 @@ function LearningHubInner() {
               </span>
               <button
                 onClick={() => setActiveResourceModal(null)}
-                className="px-4 py-2 bg-[#0d381e] text-white rounded-xl text-xs font-semibold hover:bg-[#14532D]"
+                className="px-4 py-2 bg-[#52642D] text-white rounded-xl text-xs font-semibold hover:bg-[#556830]"
               >
                 Done Reading
               </button>
@@ -508,7 +508,7 @@ function LearningHubInner() {
             {/* Header */}
             <div className="flex items-start justify-between pb-3 border-b border-gray-100">
               <div>
-                <span className="text-[11px] font-bold text-[#14532D] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#556830] uppercase tracking-wider">
                   Knowledge Check · {activeQuiz.subject}
                 </span>
                 <h3 className="text-lg font-bold text-gray-900">
@@ -618,7 +618,7 @@ function LearningHubInner() {
                     Object.keys(selectedAnswers).length <
                       activeQuiz.questions.length
                   }
-                  className="cursor-pointer px-5 py-2.5 bg-[#0d381e] text-white rounded-xl text-xs font-bold hover:bg-[#14532D] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs transition"
+                  className="cursor-pointer px-5 py-2.5 bg-[#52642D] text-white rounded-xl text-xs font-bold hover:bg-[#556830] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs transition"
                 >
                   {quizSubmitting ? "Submitting..." : "Submit Answers"}
                 </button>
@@ -626,7 +626,7 @@ function LearningHubInner() {
                 <button
                   type="button"
                   onClick={() => setActiveQuiz(null)}
-                  className="px-5 py-2.5 bg-[#0d381e] text-white rounded-xl text-xs font-bold hover:bg-[#14532D] shadow-xs transition"
+                  className="px-5 py-2.5 bg-[#52642D] text-white rounded-xl text-xs font-bold hover:bg-[#556830] shadow-xs transition"
                 >
                   Done
                 </button>

@@ -75,7 +75,7 @@ export default function FacultyDirectoryView({ initialSubject }: FacultyDirector
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name, subject, or expertise..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#556830] focus:border-transparent transition-all"
               />
               <svg
                 className="w-5 h-5 text-slate-400 absolute left-3 top-3"
@@ -108,7 +108,7 @@ export default function FacultyDirectoryView({ initialSubject }: FacultyDirector
               id="subject-select"
               value={selectedSubject}
               onChange={(e) => setSelectedSubject(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:border-transparent transition-all"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] focus:border-transparent transition-all"
             >
               {SUBJECT_FILTER_OPTIONS.map((subj) => (
                 <option key={subj} value={subj}>
@@ -127,7 +127,7 @@ export default function FacultyDirectoryView({ initialSubject }: FacultyDirector
               id="availability-select"
               value={selectedAvailability}
               onChange={(e) => setSelectedAvailability(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:border-transparent transition-all"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] focus:border-transparent transition-all"
             >
               {AVAILABILITY_FILTER_OPTIONS.map((avail) => (
                 <option key={avail} value={avail}>
@@ -142,7 +142,7 @@ export default function FacultyDirectoryView({ initialSubject }: FacultyDirector
         <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-slate-600 font-medium">
             <span>Showing:</span>
-            <span className="font-bold text-[#14532D] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+            <span className="font-bold text-[#556830] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
               {filteredFaculty.length} of {FACULTY_DATA.length} Faculty Mentors
             </span>
             {hasActiveFilters && (
@@ -189,7 +189,7 @@ export default function FacultyDirectoryView({ initialSubject }: FacultyDirector
           <button
             type="button"
             onClick={clearAllFilters}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#14532D] hover:bg-[#166534] shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#556830] hover:bg-[#667B3A] shadow-sm transition-colors"
           >
             <span>Clear Filters & Show All</span>
           </button>
