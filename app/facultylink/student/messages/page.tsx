@@ -28,6 +28,7 @@ function StudentMessagesInner() {
   const [selectedReqId, setSelectedReqId] = useState<string | null>(reqParam);
   const [inputMessage, setInputMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -120,6 +121,7 @@ function StudentMessagesInner() {
 
     const text = inputMessage.trim();
     setInputMessage("");
+    setSendError(null);
     setSending(true);
 
     try {
@@ -136,9 +138,14 @@ function StudentMessagesInner() {
       });
       if (res.ok) {
         await fetchConversations();
+      } else {
+        const d = await res.json().catch(() => null);
+        setSendError(d?.message || "Could not send message. Please try again.");
+        setInputMessage(text);
       }
     } catch {
-      // ignore
+      setSendError("Network error while sending message. Please try again.");
+      setInputMessage(text);
     } finally {
       setSending(false);
     }
@@ -331,6 +338,12 @@ function StudentMessagesInner() {
                   )}
                   <div ref={messagesEndRef} />
                 </div>
+
+                {sendError && (
+                  <div className="px-4 py-2 bg-red-50 border-t border-red-200 text-xs text-red-700 font-medium">
+                    {sendError}
+                  </div>
+                )}
 
                 {/* Input Bar */}
                 <form

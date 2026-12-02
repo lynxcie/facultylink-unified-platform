@@ -269,7 +269,7 @@ function LoginForm() {
           <div>
             <span className="font-bold block mb-0.5">Authentication Required</span>
             <p className="text-amber-800">
-              Please sign in with your student credentials to access the Academic Support workspace.
+              Please sign in with your institutional credentials to access this workspace.
             </p>
           </div>
         </div>

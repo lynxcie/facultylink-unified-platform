@@ -228,9 +228,9 @@ export default function StudentPortalShell({
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col md:flex-row font-sans text-gray-800 antialiased">
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-[#52642D] text-white px-4 py-3 flex items-center justify-between border-b border-emerald-900 sticky top-0 z-50">
+      <div className="md:hidden bg-[#52642D] text-white px-4 py-3 flex items-center justify-between border-b border-white/15 sticky top-0 z-50">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-700/60 flex items-center justify-center text-emerald-200">
+          <div className="w-8 h-8 rounded-lg bg-[#3E4D21] flex items-center justify-center text-[#E5EDD5]">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
               <path
@@ -243,12 +243,12 @@ export default function StudentPortalShell({
           </div>
           <div>
             <span className="font-bold text-sm tracking-tight">FacultyLink</span>
-            <span className="block text-[10px] text-emerald-300">Student Portal</span>
+            <span className="block text-[10px] text-[#E5EDD5]">Student Portal</span>
           </div>
         </div>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-1.5 rounded text-emerald-200 hover:text-white hover:bg-emerald-800"
+          className="p-1.5 rounded text-[#E5EDD5] hover:text-white hover:bg-white/10"
           aria-label="Toggle navigation"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -261,7 +261,7 @@ export default function StudentPortalShell({
         </button>
       </div>
 
-      {/* Sidebar (Desktop & Mobile Drawer) matching Figma */}
+      {/* Sidebar (Desktop & Mobile Drawer) */}
       <aside
         className={`w-64 bg-[#52642D] text-white flex-shrink-0 flex flex-col justify-between transition-all duration-200 z-40 ${
           mobileMenuOpen ? "fixed inset-y-0 left-0" : "hidden md:flex"
@@ -270,7 +270,7 @@ export default function StudentPortalShell({
         <div className="p-5 flex flex-col">
           {/* Brand header */}
           <Link href="/facultylink" className="flex items-center gap-3 mb-8 group">
-            <div className="w-10 h-10 rounded-xl bg-emerald-800/80 flex items-center justify-center text-emerald-300 border border-emerald-700/50 shadow-inner group-hover:bg-emerald-700 transition">
+            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#E5EDD5] border border-white/20 shadow-inner group-hover:bg-white/20 transition">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
                 <path
@@ -283,7 +283,7 @@ export default function StudentPortalShell({
             </div>
             <div>
               <div className="font-bold text-lg text-white leading-tight tracking-tight">FacultyLink</div>
-              <div className="text-[11px] text-emerald-200/70 font-medium">Academic Support Platform</div>
+              <div className="text-[11px] text-[#E5EDD5]/80 font-medium">Academic Support Platform</div>
             </div>
           </Link>
 
@@ -303,15 +303,15 @@ export default function StudentPortalShell({
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all relative ${
                     isActive
-                      ? "bg-[#16532d] text-white shadow-sm font-semibold"
-                      : "text-emerald-100/75 hover:text-white hover:bg-emerald-800/40"
+                      ? "bg-[#3E4D21] text-white shadow-sm font-semibold"
+                      : "text-[#EEF3E3]/80 hover:text-white hover:bg-white/10"
                   }`}
                 >
-                  {/* Left accent bar on active item matching Figma */}
+                  {/* Left accent bar on active item */}
                   {isActive && (
-                    <div className="absolute left-1 top-2.5 bottom-2.5 w-1 bg-[#8DA654] rounded-full" />
+                    <div className="absolute left-1 top-2.5 bottom-2.5 w-1 bg-[#B9CA96] rounded-full" />
                   )}
-                  <span className={`${isActive ? "text-white ml-1.5" : "text-emerald-300"}`}>
+                  <span className={`${isActive ? "text-white ml-1.5" : "text-[#D6E2BE]"}`}>
                     {item.icon}
                   </span>
                   <span className={isActive ? "ml-0.5" : ""}>{item.label}</span>
@@ -322,16 +322,16 @@ export default function StudentPortalShell({
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-5 border-t border-emerald-900/60 bg-[#0a2c17]/50">
-          <div className="text-[11px] text-emerald-300/60 leading-relaxed">
-            <p className="font-semibold text-emerald-200/80">Local demo only</p>
-            <p>Academic Support Platform.</p>
+        <div className="p-5 border-t border-white/15 bg-[#3F4E22]/70">
+          <div className="text-[11px] text-[#D6E2BE]/80 leading-relaxed">
+            <p className="font-semibold text-[#EEF3E3]">FacultyLink Portal</p>
+            <p>Academic Support Platform</p>
           </div>
-          <div className="mt-3 pt-3 border-t border-emerald-900/40 flex items-center justify-between text-xs text-emerald-200/60">
-            <Link href="/" className="hover:text-emerald-100 underline decoration-emerald-600">
+          <div className="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-[#E5EDD5]/80">
+            <Link href="/" className="hover:text-white underline decoration-[#B9CA96]">
               Mother Dashboard
             </Link>
-            <Link href="/facultylink" className="hover:text-emerald-100 underline decoration-emerald-600">
+            <Link href="/facultylink" className="hover:text-white underline decoration-[#B9CA96]">
               Public Site
             </Link>
           </div>

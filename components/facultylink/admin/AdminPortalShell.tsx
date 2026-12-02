@@ -220,21 +220,27 @@ export default function AdminPortalShell({
   };
 
   const userName = currentUser.name || "Administrator";
-  const userInitials = "AR";
+  const userInitials = userName
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase() || "AD";
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row font-sans text-gray-800">
       {/* Mobile Top App Bar */}
-      <div className="lg:hidden bg-[#52642D] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-sm border-b border-emerald-950">
+      <div className="lg:hidden bg-[#52642D] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-sm border-b border-white/15">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-800/80 flex items-center justify-center font-bold text-xs border border-emerald-600/50">
+          <div className="w-8 h-8 rounded-lg bg-[#3E4D21] flex items-center justify-center font-bold text-xs border border-white/20">
             FL
           </div>
           <div>
             <div className="font-bold text-sm tracking-tight text-white leading-tight">
               FacultyLink
             </div>
-            <div className="text-[10px] text-emerald-200">
+            <div className="text-[10px] text-[#E5EDD5]">
               Admin Portal
             </div>
           </div>
@@ -243,7 +249,7 @@ export default function AdminPortalShell({
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 rounded-lg text-emerald-100 hover:text-white hover:bg-emerald-900/60 focus:outline-none"
+          className="p-2 rounded-lg text-[#E5EDD5] hover:text-white hover:bg-white/10 focus:outline-none"
           aria-label="Toggle Navigation Menu"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -277,7 +283,7 @@ export default function AdminPortalShell({
                 <span className="text-base font-bold text-white tracking-tight block leading-tight">
                   FacultyLink
                 </span>
-                <span className="text-[11px] text-emerald-200 block">
+                <span className="text-[11px] text-[#E5EDD5]/85 block">
                   Academic Support Platform
                 </span>
               </div>
@@ -302,11 +308,11 @@ export default function AdminPortalShell({
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
                     isActive
-                      ? "bg-white/10 text-white shadow-2xs font-bold border-l-2 border-[#B9CA96]"
-                      : "text-emerald-100 hover:text-white hover:bg-white/5"
+                      ? "bg-[#3E4D21] text-white shadow-2xs font-bold border-l-2 border-[#B9CA96]"
+                      : "text-[#EEF3E3]/85 hover:text-white hover:bg-white/10"
                   }`}
                 >
-                  <span className={isActive ? "text-[#D4A72C]" : "text-emerald-300"}>
+                  <span className={isActive ? "text-[#D4A72C]" : "text-[#D6E2BE]"}>
                     {item.icon}
                   </span>
                   <span>{item.label}</span>
@@ -316,29 +322,29 @@ export default function AdminPortalShell({
           </nav>
 
           {/* Return Links */}
-          <div className="px-3 pt-4 pb-2 border-t border-emerald-900/60 space-y-1">
+          <div className="px-3 pt-4 pb-2 border-t border-white/15 space-y-1">
             <Link
               href="/facultylink"
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-[11px] font-medium text-emerald-200 hover:text-white hover:bg-white/5 transition"
+              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-[11px] font-medium text-[#E5EDD5] hover:text-white hover:bg-white/10 transition"
             >
               <span>← Public Home</span>
             </Link>
             <Link
               href="/"
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-[11px] font-medium text-emerald-200 hover:text-white hover:bg-white/5 transition"
+              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-[11px] font-medium text-[#E5EDD5] hover:text-white hover:bg-white/10 transition"
             >
               <span>← Mother Dashboard</span>
             </Link>
           </div>
         </div>
 
-        {/* Sidebar Footer matching Figma Screenshots */}
-        <div className="p-4 border-t border-emerald-900/60 bg-[#092614]/50">
-          <div className="text-[11px] text-emerald-300/80 leading-snug">
-            Local demo only
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-white/15 bg-[#3F4E22]/70">
+          <div className="text-[11px] font-semibold text-[#EEF3E3] leading-snug">
+            FacultyLink Portal
           </div>
-          <div className="text-[10px] text-emerald-400/60">
-            Academic Support Platform.
+          <div className="text-[10px] text-[#D6E2BE]/80">
+            Academic Support Platform
           </div>
         </div>
       </aside>
