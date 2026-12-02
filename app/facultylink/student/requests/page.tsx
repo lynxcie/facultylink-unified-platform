@@ -94,11 +94,31 @@ export default function MyAcademicSupportPage() {
   }, [currentUserId]);
 
   const attemptedAssessmentIds = new Set(dbAttempts.map((a) => a.assessmentId));
-  const getFacultyAssessmentState = (facultyId: string): "pending" | "completed" | "none" => {
+  const getFacultyAssessmentState = (
+    facultyId: string,
+    topic: string
+  ): "pending" | "completed" | "none" => {
     const facultyAssessments = dbAssessments.filter((a) => a.facultyId === facultyId);
     if (facultyAssessments.length === 0) return "none";
-    const hasPending = facultyAssessments.some((a) => !attemptedAssessmentIds.has(a.id));
-    return hasPending ? "pending" : "completed";
+
+    const normTopic = topic.trim().toLowerCase();
+    const topicMatched = normTopic
+      ? facultyAssessments.filter((a) => {
+          const subj = a.subject.trim().toLowerCase();
+          return subj === normTopic || subj.includes(normTopic) || normTopic.includes(subj);
+        })
+      : [];
+
+    if (topicMatched.length > 0) {
+      return topicMatched.some((a) => !attemptedAssessmentIds.has(a.id))
+        ? "pending"
+        : "completed";
+    }
+
+    // No subject-matched assessment: show Take Assessment if another quiz is pending, otherwise hide
+    return facultyAssessments.some((a) => !attemptedAssessmentIds.has(a.id))
+      ? "pending"
+      : "none";
   };
 
   useEffect(() => {
@@ -501,14 +521,14 @@ export default function MyAcademicSupportPage() {
                       )}
                       {req.status === "Completed" && (
                         <>
-                          {getFacultyAssessmentState(req.facultyId) === "pending" ? (
+                          {getFacultyAssessmentState(req.facultyId, req.topic) === "pending" ? (
                             <Link
                               href="/facultylink/student/learning-hub?tab=assessments"
                               className="px-3.5 py-2 bg-[#52642D] text-white rounded-xl text-xs font-semibold hover:bg-[#556830] transition shadow-2xs"
                             >
                               Take Assessment
                             </Link>
-                          ) : getFacultyAssessmentState(req.facultyId) === "completed" ? (
+                          ) : getFacultyAssessmentState(req.facultyId, req.topic) === "completed" ? (
                             <span className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
                               Assessment Completed
                             </span>
@@ -719,14 +739,14 @@ export default function MyAcademicSupportPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
-                    {getFacultyAssessmentState(req.facultyId) === "pending" ? (
+                    {getFacultyAssessmentState(req.facultyId, req.topic) === "pending" ? (
                       <Link
                         href="/facultylink/student/learning-hub?tab=assessments"
                         className="px-3.5 py-2 bg-[#52642D] text-white rounded-xl text-xs font-semibold hover:bg-[#556830] transition shadow-2xs"
                       >
                         Take Assessment
                       </Link>
-                    ) : getFacultyAssessmentState(req.facultyId) === "completed" ? (
+                    ) : getFacultyAssessmentState(req.facultyId, req.topic) === "completed" ? (
                       <span className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
                         Assessment Completed
                       </span>
