@@ -243,6 +243,16 @@ async function init(): Promise<void> {
       PRIMARY KEY (user_id, notif_key)
     ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
   `);
+
+  // One-time 6-digit password reset codes (15-minute expiry, persisted for serverless)
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS password_reset_codes (
+      email VARCHAR(190) PRIMARY KEY,
+      code VARCHAR(16) NOT NULL,
+      expires_at BIGINT NOT NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `);
 }
 
 export async function getPool(): Promise<mysql.Pool> {

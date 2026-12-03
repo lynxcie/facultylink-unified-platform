@@ -36,6 +36,21 @@ function LoginForm() {
   const [verifyCodeError, setVerifyCodeError] = useState("");
   const [verifyStatusMsg, setVerifyStatusMsg] = useState("");
 
+  // Forgot Password / Email Code Reset state
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [forgotStep, setForgotStep] = useState<"request" | "verify">("request");
+  const [forgotIdentifier, setForgotIdentifier] = useState("");
+  const [forgotResolvedEmail, setForgotResolvedEmail] = useState("");
+  const [forgotCode, setForgotCode] = useState("");
+  const [forgotNewPassword, setForgotNewPassword] = useState("");
+  const [forgotConfirmPassword, setForgotConfirmPassword] = useState("");
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [forgotBusy, setForgotBusy] = useState(false);
+  const [forgotError, setForgotError] = useState("");
+  const [forgotInfo, setForgotInfo] = useState("");
+  const [passwordResetSuccessMsg, setPasswordResetSuccessMsg] = useState("");
+  const [badPasswordFlag, setBadPasswordFlag] = useState(false);
+
   // Reset stale login state whenever this route becomes active (Next.js 16 Cache Components / Activity)
   useEffect(() => {
     const t0 = setTimeout(() => {
@@ -48,6 +63,12 @@ function LoginForm() {
       setEnteredVerifyCode("");
       setVerifyCodeError("");
       setVerifyStatusMsg("");
+      setForgotOpen(false);
+      setForgotStep("request");
+      setForgotError("");
+      setForgotInfo("");
+      setPasswordResetSuccessMsg("");
+      setBadPasswordFlag(false);
       if (roleParam === "student" || roleParam === "faculty" || roleParam === "admin") {
         setRole(roleParam);
       }
@@ -62,8 +83,101 @@ function LoginForm() {
       setPassword("");
       setUnverifiedUser(null);
       setVerifyStepOpen(false);
+      setForgotOpen(false);
     };
   }, [roleParam, emailParam]);
+
+  const handleOpenForgotPassword = () => {
+    setForgotOpen(true);
+    setForgotStep("request");
+    setForgotIdentifier(emailOrId.trim());
+    setForgotResolvedEmail("");
+    setForgotCode("");
+    setForgotNewPassword("");
+    setForgotConfirmPassword("");
+    setForgotError("");
+    setForgotInfo("");
+    setPasswordResetSuccessMsg("");
+  };
+
+  const handleSendResetCode = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const target = forgotIdentifier.trim();
+    if (!target) {
+      setForgotError("Please enter your university email or ID number.");
+      return;
+    }
+    setForgotBusy(true);
+    setForgotError("");
+    setForgotInfo("");
+    try {
+      const res = await fetch("/api/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ emailOrId: target }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setForgotError(data.message || "Could not send password reset code.");
+        return;
+      }
+      setForgotResolvedEmail(data.email || target);
+      setForgotInfo(data.message || "A 6-digit security code has been sent to your email.");
+      setForgotStep("verify");
+      setForgotCode("");
+    } catch {
+      setForgotError("Could not reach the server. Please try again.");
+    } finally {
+      setForgotBusy(false);
+    }
+  };
+
+  const handleConfirmResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (forgotCode.trim().length !== 6) {
+      setForgotError("Please enter the 6-digit security code sent to your email.");
+      return;
+    }
+    if (forgotNewPassword.length < 6) {
+      setForgotError("New password must be at least 6 characters long.");
+      return;
+    }
+    if (forgotNewPassword !== forgotConfirmPassword) {
+      setForgotError("Passwords do not match. Please re-enter your new password.");
+      return;
+    }
+    setForgotBusy(true);
+    setForgotError("");
+    try {
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: forgotResolvedEmail,
+          code: forgotCode.trim(),
+          newPassword: forgotNewPassword,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setForgotError(data.message || "Could not reset password. Please check your code.");
+        return;
+      }
+      setEmailOrId(forgotResolvedEmail);
+      setPassword("");
+      setErrors({});
+      setBadPasswordFlag(false);
+      setForgotOpen(false);
+      setForgotStep("request");
+      setPasswordResetSuccessMsg(
+        data.message || "Password updated! You can now sign in with your new password."
+      );
+    } catch {
+      setForgotError("Could not reach the server. Please try again.");
+    } finally {
+      setForgotBusy(false);
+    }
+  };
 
   const handleStartVerifyNow = async () => {
     if (!unverifiedUser || sendingVerifyCode) return;
@@ -183,6 +297,7 @@ function LoginForm() {
         dbUser = d.user as DemoUser;
       } else if (d.code === "BAD_PASSWORD") {
         setIsSubmitting(false);
+        setBadPasswordFlag(true);
         setErrors({ password: "Incorrect password. Please verify your credentials." });
         return;
       } else if (d.code === "NOT_VERIFIED") {
@@ -330,8 +445,177 @@ function LoginForm() {
               Signed in as {loginSuccessUser.role}. Redirecting to your workspace...
             </p>
           </div>
+        ) : forgotOpen ? (
+          <div className="space-y-4 animate-in fade-in">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="text-base font-bold text-[#556830]">Reset Your Password</h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {forgotStep === "request"
+                    ? "Enter your account email or ID to receive a 6-digit security code."
+                    : "Enter the 6-digit code sent to your email and choose a new password."}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setForgotOpen(false);
+                  setForgotError("");
+                }}
+                className="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+              >
+                ← Back
+              </button>
+            </div>
+
+            {forgotStep === "request" ? (
+              <form onSubmit={handleSendResetCode} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="forgot-identifier"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5"
+                  >
+                    University Email or ID Number
+                  </label>
+                  <input
+                    id="forgot-identifier"
+                    type="text"
+                    value={forgotIdentifier}
+                    onChange={(e) => {
+                      setForgotIdentifier(e.target.value);
+                      if (forgotError) setForgotError("");
+                    }}
+                    placeholder="your.email@university.edu or ID number"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]"
+                    required
+                  />
+                </div>
+
+                {forgotError && (
+                  <p className="text-xs text-red-600 font-medium">{forgotError}</p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={forgotBusy}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-[#556830] hover:bg-[#667B3A] shadow-md transition-all disabled:opacity-60 cursor-pointer"
+                >
+                  {forgotBusy ? "Sending Security Code..." : "Send 6-Digit Reset Code"}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleConfirmResetPassword} className="space-y-4">
+                {forgotInfo && (
+                  <div className="p-3 rounded-xl bg-[#F4F7EC] border border-[#D4DFBC] text-xs text-[#475827] leading-relaxed">
+                    {forgotInfo}
+                  </div>
+                )}
+
+                <div>
+                  <label
+                    htmlFor="forgot-code"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5"
+                  >
+                    6-Digit Security Code
+                  </label>
+                  <input
+                    id="forgot-code"
+                    type="text"
+                    maxLength={6}
+                    value={forgotCode}
+                    onChange={(e) => {
+                      setForgotCode(e.target.value.replace(/[^0-9]/g, ""));
+                      if (forgotError) setForgotError("");
+                    }}
+                    placeholder="• • • • • •"
+                    className="w-full text-center tracking-[0.45em] font-mono text-lg font-extrabold px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-[#556830] focus:outline-none focus:ring-2 focus:ring-[#556830]"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="forgot-new-pass"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5"
+                  >
+                    New Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="forgot-new-pass"
+                      type={showForgotPassword ? "text" : "password"}
+                      value={forgotNewPassword}
+                      onChange={(e) => {
+                        setForgotNewPassword(e.target.value);
+                        if (forgotError) setForgotError("");
+                      }}
+                      placeholder="At least 6 characters"
+                      className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowForgotPassword((prev) => !prev)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                    >
+                      {showForgotPassword ? "Hide" : "Show"}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="forgot-confirm-pass"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5"
+                  >
+                    Confirm New Password
+                  </label>
+                  <input
+                    id="forgot-confirm-pass"
+                    type={showForgotPassword ? "text" : "password"}
+                    value={forgotConfirmPassword}
+                    onChange={(e) => {
+                      setForgotConfirmPassword(e.target.value);
+                      if (forgotError) setForgotError("");
+                    }}
+                    placeholder="Re-enter your new password"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830]"
+                    required
+                  />
+                </div>
+
+                {forgotError && (
+                  <p className="text-xs text-red-600 font-medium">{forgotError}</p>
+                )}
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <button
+                    type="button"
+                    disabled={forgotBusy}
+                    onClick={() => void handleSendResetCode()}
+                    className="text-xs font-semibold text-[#556830] hover:underline cursor-pointer disabled:opacity-50"
+                  >
+                    Resend Code
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={forgotBusy}
+                    className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#556830] hover:bg-[#667B3A] shadow-sm transition-all disabled:opacity-60 cursor-pointer"
+                  >
+                    {forgotBusy ? "Updating..." : "Update Password →"}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
+            {passwordResetSuccessMsg && (
+              <div className="p-3.5 rounded-xl bg-[#F4F7EC] border border-[#D4DFBC] text-xs text-[#475827] font-medium flex items-start gap-2">
+                <span className="font-bold text-[#556830]">✓</span>
+                <span>{passwordResetSuccessMsg}</span>
+              </div>
+            )}
             {/* Role Selection Tabs */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -469,6 +753,13 @@ function LoginForm() {
                 <label htmlFor="login-pass" className="block text-xs font-bold uppercase tracking-wider text-slate-500">
                   Password
                 </label>
+                <button
+                  type="button"
+                  onClick={handleOpenForgotPassword}
+                  className="text-xs font-semibold text-[#556830] hover:text-[#667B3A] hover:underline transition cursor-pointer"
+                >
+                  Forgot password?
+                </button>
               </div>
               <div className="relative">
                 <input
@@ -478,6 +769,7 @@ function LoginForm() {
                   onChange={(e) => {
                     setPassword(e.target.value);
                     if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
+                    if (badPasswordFlag) setBadPasswordFlag(false);
                   }}
                   placeholder="••••••••"
                   className={`w-full px-3.5 py-2.5 pr-10 rounded-xl border text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#556830] transition-all ${
@@ -504,7 +796,18 @@ function LoginForm() {
                 </button>
               </div>
               {errors.password && (
-                <p className="text-xs text-red-600 font-medium mt-1">{errors.password}</p>
+                <div className="mt-1.5 space-y-1">
+                  <p className="text-xs text-red-600 font-medium">{errors.password}</p>
+                  {badPasswordFlag && (
+                    <button
+                      type="button"
+                      onClick={handleOpenForgotPassword}
+                      className="text-xs font-bold text-[#556830] hover:text-[#667B3A] underline cursor-pointer"
+                    >
+                      Forgot your password? Send a 6-digit reset code to your email →
+                    </button>
+                  )}
+                </div>
               )}
             </div>
 
