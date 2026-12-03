@@ -35,7 +35,7 @@ export function dbUserToFacultyProfile(u: PublicDbUser): Faculty {
     department: u.department,
     college: u.department,
     email: u.email,
-    officeLocation: "CHMSU Faculty Consultation Office",
+    officeLocation: "Faculty Consultation Office",
     avatarInitials: toInitials(u.name),
     rating: 5.0,
     totalConsultations: 0,

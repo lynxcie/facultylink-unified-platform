@@ -4,21 +4,33 @@ import { Faculty } from "@/lib/facultyData";
 
 interface FacultyCardProps {
   faculty: Faculty;
+  openSlotsCount?: number;
+  nextSlotLabel?: string | null;
+  completedConsultations?: number;
+  avgRating?: string | null;
 }
 
-export default function FacultyCard({ faculty }: FacultyCardProps) {
-  const nextOpenSlot = faculty.consultationSlots.find((s) => s.status === "open");
-
-  const getAvailabilityBadgeStyle = (status: Faculty["availability"]["status"]) => {
-    switch (status) {
-      case "Available Today":
-        return "bg-[#F4F7EC] text-[#556830] border-[#D4DFBC]";
-      case "Available This Week":
-        return "bg-[#F4F7EC] text-[#667B3A] border-[#D4DFBC]";
-      default:
-        return "bg-amber-50 text-amber-800 border-amber-200";
-    }
-  };
+export default function FacultyCard({
+  faculty,
+  openSlotsCount,
+  nextSlotLabel,
+  completedConsultations,
+  avgRating,
+}: FacultyCardProps) {
+  const hasLiveSlotInfo = typeof openSlotsCount === "number";
+  const isAvailable = hasLiveSlotInfo ? openSlotsCount > 0 : false;
+  const badgeText = hasLiveSlotInfo
+    ? openSlotsCount > 0
+      ? `${openSlotsCount} Open Slot${openSlotsCount === 1 ? "" : "s"}`
+      : "No Open Slots"
+    : "Check Schedule";
+  const badgeStyle = isAvailable
+    ? "bg-[#F4F7EC] text-[#556830] border-[#D4DFBC]"
+    : "bg-slate-100 text-slate-600 border-slate-200";
+  const consultCount =
+    typeof completedConsultations === "number"
+      ? completedConsultations
+      : faculty.totalConsultations;
 
   return (
     <div className="flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group">
@@ -49,18 +61,22 @@ export default function FacultyCard({ faculty }: FacultyCardProps) {
         {/* Status Badge & Rating */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border tracking-wide ${getAvailabilityBadgeStyle(
-              faculty.availability.status
-            )}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border tracking-wide ${badgeStyle}`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
-            {faculty.availability.status}
+            {badgeText}
           </span>
 
           <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600">
-            <span className="text-amber-500 font-bold">★ {faculty.rating.toFixed(1)}</span>
-            <span className="text-slate-300">•</span>
-            <span>{faculty.totalConsultations} Consults</span>
+            {avgRating ? (
+              <>
+                <span className="text-amber-500 font-bold">★ {avgRating}</span>
+                <span className="text-slate-300">•</span>
+              </>
+            ) : null}
+            <span>
+              {consultCount} {consultCount === 1 ? "Consult" : "Consults"}
+            </span>
           </div>
         </div>
 
@@ -94,9 +110,9 @@ export default function FacultyCard({ faculty }: FacultyCardProps) {
         {/* Next Slot Preview */}
         <div className="mt-auto pt-3 mb-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
           <span className="text-[11px] font-medium text-slate-400">Next Slot:</span>
-          {nextOpenSlot ? (
+          {nextSlotLabel ? (
             <span className="font-semibold text-[#556830] bg-[#F4F7EC] px-2 py-0.5 rounded border border-[#D4DFBC]">
-              {nextOpenSlot.day}, {nextOpenSlot.time.split("–")[0].trim()}
+              {nextSlotLabel}
             </span>
           ) : (
             <span className="text-slate-400 italic">No open slots</span>
