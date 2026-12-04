@@ -31,6 +31,7 @@ export default function FacultyLinkRegisterPage() {
   const [usingDatabase, setUsingDatabase] = useState(false);
   const [registeredUser, setRegisteredUser] = useState<DemoUser | null>(null);
   const [emailResult, setEmailResult] = useState<{
+    success?: boolean;
     service: string;
     message: string;
     verificationCode?: string;
@@ -52,32 +53,47 @@ export default function FacultyLinkRegisterPage() {
 
   const handleVerifyCode = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!enteredCode.trim()) {
+    if (enteredCode.trim().length !== 6) {
       setVerificationError("Please enter the 6-digit verification code sent to your email.");
       return;
     }
-    if (emailResult?.verificationCode && enteredCode.trim() === emailResult.verificationCode) {
-      try {
-        const res = await fetch("/api/auth/verify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
-        });
-        if (!res.ok) {
-          setVerificationError("Could not mark your account as verified in the database. Please try again.");
-          return;
-        }
-      } catch {
-        setVerificationError("Could not reach the server. Please try again.");
+    try {
+      const res = await fetch("/api/auth/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), code: enteredCode.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setVerificationError(data.message || "Invalid code. Please check the 6-digit code sent to your email.");
         return;
       }
-      setCodeVerified(true);
-      setVerificationError("");
-      if (registeredUser) {
-        saveDemoUser(registeredUser);
+    } catch {
+      setVerificationError("Could not reach the server. Please try again.");
+      return;
+    }
+    setCodeVerified(true);
+    setVerificationError("");
+    if (registeredUser) {
+      saveDemoUser(registeredUser);
+    }
+  };
+
+  const handleResendCode = async () => {
+    setVerificationError("");
+    try {
+      const res = await fetch("/api/auth/send-verification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = await res.json();
+      setEmailResult(data);
+      if (!res.ok || !data.success) {
+        setVerificationError(data.message || "Could not resend the verification code.");
       }
-    } else {
-      setVerificationError(`Invalid code. Please check the 6-digit code sent to ${email}.`);
+    } catch {
+      setVerificationError("Could not reach the server. Please try again.");
     }
   };
 
@@ -261,20 +277,23 @@ export default function FacultyLinkRegisterPage() {
 
                       {/* Outbound delivery status */}
                       <div className="pt-2 border-t border-gray-100 text-xs text-gray-500">
-                        {(emailResult?.service === "resend" ||
-                          emailResult?.service === "brevo" ||
-                          emailResult?.service === "smtp") &&
-                        emailResult?.verificationCode ? (
+                        {emailResult?.success &&
+                        (emailResult.service === "resend" ||
+                          emailResult.service === "brevo" ||
+                          emailResult.service === "smtp") ? (
                           <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
                             <span>✓</span>
-                            <span>Email sent to your inbox via {emailResult.service}.</span>
+                            <span>{emailResult.message}</span>
+                          </div>
+                        ) : emailResult?.success && emailResult.service === "local-simulation" ? (
+                          <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                            {emailResult.message}
                           </div>
                         ) : (
                           <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">
                             <strong>No email was sent.</strong>{" "}
-                            {emailResult?.message ||
-                              "No email provider is configured on the server."}{" "}
-                            Add a provider key to <code>.env.local</code> and restart the dev server.
+                            {emailResult?.message || "The email service could not be reached."}{" "}
+                            You can use <strong>Resend Code</strong> below to try again.
                           </div>
                         )}
                       </div>
@@ -312,6 +331,15 @@ export default function FacultyLinkRegisterPage() {
                         Verify &amp; Activate Account →
                       </button>
 
+                      <div className="text-center">
+                        <button
+                          type="button"
+                          onClick={() => void handleResendCode()}
+                          className="text-xs font-semibold text-[#556830] hover:underline cursor-pointer"
+                        >
+                          Resend Code
+                        </button>
+                      </div>
                       {/* Demo Presentation Fallback Helper (Hidden by default, expandable for offline defense) */}
                       {emailResult?.verificationCode && (
                         <div className="pt-2 border-t border-gray-100 text-center">

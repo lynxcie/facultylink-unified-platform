@@ -94,16 +94,23 @@ async function init(): Promise<void> {
     }
   }
 
-  // Seed default pre-provisioned Admin account if it does not exist yet
-  const adminSalt = generateSalt();
-  const adminHash = await hashPassword("Arlene17@", adminSalt);
-  await pool.query(
-    `INSERT IGNORE INTO users
-      (id, name, email, id_number, id_number_norm, role, department, password_hash, password_salt, is_verified, is_active, is_approved, is_public)
-     VALUES
-      ('usr-admin-0001', 'System Administrator', 'admin@chmsu.edu.ph', '20230000', '20230000', 'admin', 'Academic Affairs Administration', ?, ?, 1, 1, 1, 1)`,
-    [adminHash, adminSalt]
-  );
+  // Seed the first System Administrator ONLY when ADMIN_PASSWORD is provided via environment variables.
+  // No credentials are stored in source code. Existing databases keep their current admin (INSERT IGNORE).
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (adminPassword) {
+    const adminEmail = (process.env.ADMIN_EMAIL || "admin@facultylink.local").trim().toLowerCase();
+    const adminName = (process.env.ADMIN_NAME || "System Administrator").trim();
+    const adminIdNumber = (process.env.ADMIN_ID_NUMBER || "ADMIN0001").trim();
+    const adminSalt = generateSalt();
+    const adminHash = await hashPassword(adminPassword, adminSalt);
+    await pool.query(
+      `INSERT IGNORE INTO users
+        (id, name, email, id_number, id_number_norm, role, department, password_hash, password_salt, is_verified, is_active, is_approved, is_public)
+       VALUES
+        ('usr-admin-0001', ?, ?, ?, ?, 'admin', 'Academic Affairs Administration', ?, ?, 1, 1, 1, 1)`,
+      [adminName, adminEmail, adminIdNumber, normalizeIdNumber(adminIdNumber), adminHash, adminSalt]
+    );
+  }
 
   // Faculty consultation availability slots
   await pool.query(`
@@ -250,6 +257,26 @@ async function init(): Promise<void> {
       email VARCHAR(190) PRIMARY KEY,
       code VARCHAR(16) NOT NULL,
       expires_at BIGINT NOT NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+  `);
+
+  // Limit wrong guesses per reset code
+  try {
+    await pool.query("ALTER TABLE password_reset_codes ADD COLUMN attempts INT NOT NULL DEFAULT 0");
+  } catch (err: unknown) {
+    if ((err as { code?: string }).code !== "ER_DUP_FIELDNAME") {
+      throw err;
+    }
+  }
+
+  // One-time 6-digit email verification codes (verified on the server, never trusted from the browser)
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS email_verification_codes (
+      email VARCHAR(190) PRIMARY KEY,
+      code VARCHAR(16) NOT NULL,
+      expires_at BIGINT NOT NULL,
+      attempts INT NOT NULL DEFAULT 0,
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
   `);

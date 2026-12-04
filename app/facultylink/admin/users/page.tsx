@@ -2,13 +2,21 @@
 
 import React from "react";
 import AdminPortalShell from "@/components/facultylink/admin/AdminPortalShell";
-import type { ManagedDemoUser } from "@/lib/adminPortalData";
 import { useLiveUsers, toInitials } from "@/lib/useLiveUsers";
+
+interface ManagedUserRow {
+  id: string;
+  name: string;
+  email: string;
+  role: "student" | "faculty" | "admin";
+  status: "Active" | "Deactivated";
+  initials: string;
+}
 
 export default function UserManagementPage() {
   const { dbUsers, toggleUserActive } = useLiveUsers();
 
-  const users: ManagedDemoUser[] = dbUsers.map((u) => ({
+  const users: ManagedUserRow[] = dbUsers.map((u) => ({
     id: u.id,
     name: u.name,
     email: u.email,

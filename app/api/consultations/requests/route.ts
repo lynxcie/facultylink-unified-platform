@@ -204,6 +204,33 @@ export async function POST(request: Request) {
       );
     }
 
+    // 1a. Verify the student account exists, is active, and resolve authoritative name/email from users
+    const [stuRows] = await pool.query<
+      (RowDataPacket & {
+        id: string;
+        name: string;
+        email: string;
+        role: string;
+        is_active: number;
+      })[]
+    >(
+      "SELECT id, name, email, role, is_active FROM users WHERE id = ? LIMIT 1",
+      [studentId]
+    );
+    const stuUser = stuRows[0];
+    if (!stuUser || stuUser.role !== "student" || Number(stuUser.is_active) !== 1) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: "STUDENT_UNAVAILABLE",
+          message: "Only active student accounts can submit consultation requests.",
+        },
+        { status: 403 }
+      );
+    }
+    const resolvedStudentName = stuUser.name || studentName;
+    const resolvedStudentEmail = stuUser.email || studentEmail;
+
     // 1b. Verify the target faculty member is still active, approved, and publicly visible
     const [facRows] = await pool.query<
       (RowDataPacket & {
@@ -303,8 +330,8 @@ export async function POST(request: Request) {
           [
             id,
             studentId,
-            studentName,
-            studentEmail,
+            resolvedStudentName,
+            resolvedStudentEmail,
             facultyId,
             resolvedFacultyName,
             resolvedDepartment,
@@ -338,8 +365,8 @@ export async function POST(request: Request) {
       request: {
         id,
         studentId,
-        studentName,
-        studentEmail,
+        studentName: resolvedStudentName,
+        studentEmail: resolvedStudentEmail,
         facultyId,
         facultyName: resolvedFacultyName,
         department: resolvedDepartment,

@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { getPool, isDbConfigured, normalizeIdNumber, DbUserRow } from "@/lib/db";
 import { generateSalt, hashPassword } from "@/lib/cryptoSecurity";
-import { PRESET_DEMO_USERS } from "@/lib/presetUsers";
 import type { RowDataPacket } from "mysql2";
 
 export async function POST(request: Request) {
@@ -35,16 +34,6 @@ export async function POST(request: Request) {
 
     const idNorm = normalizeIdNumber(idNumber);
     const dupErrors: Record<string, string> = {};
-
-    // Built-in demo accounts are reserved
-    for (const preset of Object.values(PRESET_DEMO_USERS)) {
-      if (preset.email.toLowerCase() === email) {
-        dupErrors.email = "This email address is already registered. Please sign in or use a different email.";
-      }
-      if (normalizeIdNumber(preset.idNumber) === idNorm) {
-        dupErrors.idNumber = "This ID number is already registered. Please sign in or check your ID.";
-      }
-    }
 
     const pool = await getPool();
     const [rows] = await pool.query<(DbUserRow & RowDataPacket)[]>(

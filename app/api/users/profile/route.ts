@@ -93,7 +93,7 @@ export async function PATCH(request: Request) {
     values.push(resolvedId);
     await pool.query(`UPDATE users SET ${updates.join(", ")} WHERE id = ?`, values);
 
-    // Keep denormalized display names in sync across all related tables
+    // Keep denormalized display names and faculty department in sync across all related tables
     await Promise.all([
       pool.query("UPDATE faculty_slots SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
       pool.query("UPDATE consultation_requests SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
@@ -103,6 +103,9 @@ export async function PATCH(request: Request) {
       pool.query("UPDATE learning_assessments SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
       pool.query("UPDATE assessment_attempts SET faculty_name = ? WHERE faculty_id = ?", [name, resolvedId]),
       pool.query("UPDATE assessment_attempts SET student_name = ? WHERE student_id = ?", [name, resolvedId]),
+      ...(department
+        ? [pool.query("UPDATE consultation_requests SET department = ? WHERE faculty_id = ?", [department, resolvedId])]
+        : []),
     ]);
 
     return NextResponse.json({

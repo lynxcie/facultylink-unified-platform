@@ -5,14 +5,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import FacultyLinkHeader from "@/components/facultylink/FacultyLinkHeader";
 import FacultyLinkFooter from "@/components/facultylink/FacultyLinkFooter";
-import { getFacultyById } from "@/lib/facultyData";
 import { saveDemoUser, DemoUser } from "@/lib/authDemo";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const facultyId = searchParams.get("facultyId");
-  const slotId = searchParams.get("slotId");
   const redirectParam = searchParams.get("redirect");
   const roleParam = searchParams.get("role");
   const emailParam = searchParams.get("email");
@@ -31,7 +29,6 @@ function LoginForm() {
   const [unverifiedUser, setUnverifiedUser] = useState<DemoUser | null>(null);
   const [verifyStepOpen, setVerifyStepOpen] = useState(false);
   const [sendingVerifyCode, setSendingVerifyCode] = useState(false);
-  const [expectedVerifyCode, setExpectedVerifyCode] = useState("");
   const [enteredVerifyCode, setEnteredVerifyCode] = useState("");
   const [verifyCodeError, setVerifyCodeError] = useState("");
   const [verifyStatusMsg, setVerifyStatusMsg] = useState("");
@@ -188,21 +185,14 @@ function LoginForm() {
       const res = await fetch("/api/auth/send-verification", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: unverifiedUser.name,
-          email: unverifiedUser.email,
-          studentId: unverifiedUser.idNumber,
-          department: unverifiedUser.department,
-          role: unverifiedUser.role,
-        }),
+        body: JSON.stringify({ email: unverifiedUser.email }),
       });
       const data = await res.json();
-      setExpectedVerifyCode(data.verificationCode || "");
-      setVerifyStatusMsg(
-        data.service === "smtp" || data.service === "brevo" || data.service === "resend"
-          ? `A fresh 6-digit verification code was sent to ${unverifiedUser.email}. Check your inbox (or spam folder).`
-          : data.message || `Verification code generated for ${unverifiedUser.email}.`
-      );
+      if (!res.ok || !data.success) {
+        setVerifyCodeError(data.message || "Could not send verification code. Please try again.");
+        return;
+      }
+      setVerifyStatusMsg(data.message || `Verification code sent to ${unverifiedUser.email}.`);
       setVerifyStepOpen(true);
       setEnteredVerifyCode("");
     } catch {
@@ -215,12 +205,8 @@ function LoginForm() {
   const handleConfirmVerifyNow = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!unverifiedUser) return;
-    if (!enteredVerifyCode.trim()) {
+    if (enteredVerifyCode.trim().length !== 6) {
       setVerifyCodeError("Please enter the 6-digit verification code sent to your email.");
-      return;
-    }
-    if (expectedVerifyCode && enteredVerifyCode.trim() !== expectedVerifyCode) {
-      setVerifyCodeError(`Invalid code. Please check the 6-digit code sent to ${unverifiedUser.email}.`);
       return;
     }
 
@@ -230,10 +216,11 @@ function LoginForm() {
       const res = await fetch("/api/auth/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: unverifiedUser.email }),
+        body: JSON.stringify({ email: unverifiedUser.email, code: enteredVerifyCode.trim() }),
       });
-      if (!res.ok) {
-        setVerifyCodeError("Could not verify account in the database. Please try again.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setVerifyCodeError(data.message || "Could not verify your account. Please try again.");
         setSendingVerifyCode(false);
         return;
       }
@@ -260,9 +247,8 @@ function LoginForm() {
     }, 900);
   };
 
-  // Retrieve faculty and slot details if arriving from a consultation request
-  const referencedFaculty = facultyId ? getFacultyById(facultyId) : undefined;
-  const referencedSlot = referencedFaculty?.consultationSlots.find((s) => s.id === slotId);
+  // A faculty profile id can be passed in the URL when a visitor tried to book before signing in
+  const referencedFacultyId = facultyId && /^[A-Za-z0-9_-]+$/.test(facultyId) ? facultyId : null;
 
   const validateForm = () => {
     const errs: { email?: string; password?: string } = {};
@@ -359,8 +345,8 @@ function LoginForm() {
           (userRole === "faculty" && redirectParam.startsWith("/facultylink/faculty-portal")) ||
           (userRole === "admin" && redirectParam.startsWith("/facultylink/admin")));
 
-      if (referencedFaculty) {
-        router.push(`/facultylink/faculty/${referencedFaculty.id}`);
+      if (referencedFacultyId && userRole === "student") {
+        router.push(`/facultylink/faculty/${referencedFacultyId}`);
       } else if (redirectMatchesRole) {
         router.push(redirectParam);
       } else if (userRole === "student") {
@@ -376,7 +362,7 @@ function LoginForm() {
   return (
     <div className="max-w-md w-full mx-auto">
       {/* Protected Route Redirect Notice */}
-      {redirectParam && !referencedFaculty && (
+      {redirectParam && !referencedFacultyId && (
         <div className="mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 shadow-xs flex items-start gap-3 animate-in fade-in">
           <span className="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
             !
@@ -391,7 +377,7 @@ function LoginForm() {
       )}
 
       {/* Pending Consultation Request Notice */}
-      {referencedFaculty && (
+      {referencedFacultyId && (
         <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 shadow-sm animate-in fade-in">
           <div className="flex items-start gap-3">
             <span className="w-6 h-6 rounded-full bg-[#556830] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
@@ -399,17 +385,10 @@ function LoginForm() {
             </span>
             <div className="text-xs">
               <span className="font-bold text-[#556830] uppercase tracking-wider block mb-1">
-                Preserved Consultation Schedule
+                Continue Your Consultation Request
               </span>
               <p className="text-slate-700">
-                You are signing in to confirm academic support with{" "}
-                <strong className="text-slate-900">{referencedFaculty.name}</strong>
-                {referencedSlot && (
-                  <span>
-                    {" "}for <strong>{referencedSlot.day}, {referencedSlot.date}</strong> at{" "}
-                    <strong>{referencedSlot.time}</strong> ({referencedSlot.type}).
-                  </span>
-                )}
+                Sign in with your student account to return to the faculty profile and confirm your consultation slot.
               </p>
             </div>
           </div>

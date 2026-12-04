@@ -75,7 +75,9 @@ export async function GET(request: Request) {
         );
 
     const reservedRows = activeReqRows.filter(
-      (r) => r.status === "Approved" || r.status === "Alternative Time Proposed"
+      (r) =>
+        (r.status === "Approved" && !isSlotInPast(r.slot_date, r.end_time)) ||
+        r.status === "Alternative Time Proposed"
     );
     const pendingRows = activeReqRows.filter((r) => r.status === "Pending");
 
@@ -195,6 +197,22 @@ export async function POST(request: Request) {
 
     const pool = await getPool();
 
+    // Verify faculty exists and is active, and resolve authoritative name from users
+    const [facRows] = await pool.query<
+      (RowDataPacket & { id: string; name: string; role: string; is_active: number })[]
+    >(
+      "SELECT id, name, role, is_active FROM users WHERE id = ? LIMIT 1",
+      [facultyId]
+    );
+    const facUser = facRows[0];
+    if (!facUser || facUser.role !== "faculty" || Number(facUser.is_active) !== 1) {
+      return NextResponse.json(
+        { success: false, message: "Only active faculty accounts can create consultation slots." },
+        { status: 403 }
+      );
+    }
+    const resolvedFacultyName = facUser.name || facultyName || "Faculty Member";
+
     // Prevent overlapping slots on the same date for the same faculty member
     const [overlapping] = await pool.query<SlotRow[]>(
       `SELECT id, start_time, end_time FROM faculty_slots
@@ -217,7 +235,7 @@ export async function POST(request: Request) {
       await pool.query(
         `INSERT INTO faculty_slots (id, faculty_id, faculty_name, slot_date, start_time, end_time, location, status)
          VALUES (?, ?, ?, ?, ?, ?, ?, 'Available')`,
-        [id, facultyId, facultyName || "Faculty Member", slotDate, startTime, endTime, location]
+        [id, facultyId, resolvedFacultyName, slotDate, startTime, endTime, location]
       );
     } catch (err: unknown) {
       if ((err as { code?: string }).code === "ER_DUP_ENTRY") {
@@ -234,7 +252,7 @@ export async function POST(request: Request) {
       slot: {
         id,
         facultyId,
-        facultyName: facultyName || "Faculty Member",
+        facultyName: resolvedFacultyName,
         slotDate,
         startTime,
         endTime,
@@ -258,6 +276,7 @@ export async function DELETE(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id")?.trim();
+    const facultyIdParam = searchParams.get("facultyId")?.trim();
     if (!id) {
       return NextResponse.json({ success: false, message: "Missing slot id." }, { status: 400 });
     }
@@ -267,6 +286,15 @@ export async function DELETE(request: Request) {
       [id]
     );
     const slot = slotRows[0];
+    if (!slot) {
+      return NextResponse.json({ success: false, message: "Slot not found." }, { status: 404 });
+    }
+    if (facultyIdParam && slot.faculty_id !== facultyIdParam) {
+      return NextResponse.json(
+        { success: false, message: "You can only delete your own consultation slots." },
+        { status: 403 }
+      );
+    }
     if (slot && !isSlotInPast(slot.slot_date, slot.start_time)) {
       const [activeReqs] = await pool.query<ReservedRow[]>(
         `SELECT id, student_name, status, faculty_id, slot_date, start_time, end_time FROM consultation_requests

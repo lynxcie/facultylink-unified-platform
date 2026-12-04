@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
 import { randomInt } from "crypto";
-import nodemailer from "nodemailer";
 import type { RowDataPacket } from "mysql2";
 import { getPool, isDbConfigured, normalizeIdNumber, DbUserRow } from "@/lib/db";
+import { brandedEmail, escapeHtml, maskEmail, resolveAppBaseUrl, sendMail } from "@/lib/mailer";
 
-function maskEmail(email: string): string {
-  const [local, domain] = email.split("@");
-  if (!local || !domain) return email;
-  if (local.length <= 2) return `${local[0] || "*"}*@${domain}`;
-  return `${local.slice(0, 2)}${"*".repeat(Math.min(local.length - 2, 5))}@${domain}`;
-}
+const CODE_TTL_MS = 15 * 60 * 1000;
+const RESEND_COOLDOWN_SECONDS = 60;
 
 export async function POST(request: Request) {
   if (!isDbConfigured()) {
@@ -39,240 +35,93 @@ export async function POST(request: Request) {
 
     if (!user) {
       return NextResponse.json(
-        {
-          success: false,
-          code: "NOT_FOUND",
-          message: "No account found with that email or ID number.",
-        },
+        { success: false, code: "NOT_FOUND", message: "No account found with that email or ID number." },
         { status: 404 }
       );
     }
 
     if (user.is_active === 0) {
       return NextResponse.json(
-        {
-          success: false,
-          code: "DEACTIVATED",
-          message: "This account has been deactivated by an administrator.",
-        },
+        { success: false, code: "DEACTIVATED", message: "This account has been deactivated by an administrator." },
         { status: 403 }
       );
     }
 
-    // Generate cryptographically secure 6-digit code valid for 15 minutes
-    const resetCode = randomInt(100000, 1000000).toString();
-    const expiresAt = Date.now() + 15 * 60 * 1000;
+    // Resend cooldown to prevent email flooding
+    const email = user.email.toLowerCase();
+    const [recent] = await pool.query<(RowDataPacket & { age: number })[]>(
+      "SELECT TIMESTAMPDIFF(SECOND, created_at, NOW()) AS age FROM password_reset_codes WHERE email = ? LIMIT 1",
+      [email]
+    );
+    if (recent[0] && Number(recent[0].age) < RESEND_COOLDOWN_SECONDS) {
+      const wait = RESEND_COOLDOWN_SECONDS - Number(recent[0].age);
+      return NextResponse.json(
+        {
+          success: false,
+          code: "COOLDOWN",
+          message: `Please wait ${wait} second${wait === 1 ? "" : "s"} before requesting another code.`,
+        },
+        { status: 429 }
+      );
+    }
 
+    const resetCode = randomInt(100000, 1000000).toString();
     await pool.query(
-      `INSERT INTO password_reset_codes (email, code, expires_at)
-       VALUES (?, ?, ?)
-       ON DUPLICATE KEY UPDATE code = VALUES(code), expires_at = VALUES(expires_at), created_at = CURRENT_TIMESTAMP`,
-      [user.email.toLowerCase(), resetCode, expiresAt]
+      `INSERT INTO password_reset_codes (email, code, expires_at, attempts)
+       VALUES (?, ?, ?, 0)
+       ON DUPLICATE KEY UPDATE code = VALUES(code), expires_at = VALUES(expires_at), attempts = 0, created_at = CURRENT_TIMESTAMP`,
+      [email, resetCode, Date.now() + CODE_TTL_MS]
     );
 
-    const requestOrigin = (() => {
-      try {
-        return new URL(request.url).origin;
-      } catch {
-        return "http://localhost:3000";
-      }
-    })();
-    const appBaseUrl = (
-      process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : requestOrigin || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"))
-    ).replace(/\/+$/, "");
-    const loginUrl = `${appBaseUrl}/facultylink/login`;
+    const html = brandedEmail({
+      heading: "Password Reset Request",
+      subtitle: "Account Security & Password Reset",
+      bodyHtml: `Hello <strong>${escapeHtml(user.name)}</strong>, we received a request to reset the password for your FacultyLink account (<strong>${escapeHtml(
+        user.email
+      )}</strong>). Enter the 6-digit security code below to choose a new password.`,
+      code: resetCode,
+      codeLabel: "Your 6-Digit Security Code (expires in 15 minutes)",
+      ctaUrl: `${resolveAppBaseUrl(request.url)}/facultylink/login`,
+      ctaLabel: "Return to FacultyLink Sign In",
+      footerNote:
+        "If you did not request a password reset, you can safely ignore this email — your password will remain unchanged.",
+    });
 
-    const emailHtml = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="utf-8">
-          <title>FacultyLink Password Reset Code</title>
-        </head>
-        <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #F8FAFC; margin: 0; padding: 24px; color: #1F2937;">
-          <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 580px; background-color: #FFFFFF; border-radius: 16px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <tr>
-              <td style="background-color: #556830; padding: 24px 32px; text-align: left; border-bottom: 3px solid #8DA654;">
-                <table width="100%" border="0" cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td>
-                      <span style="display: inline-block; background-color: #FFFFFF; color: #556830; font-weight: 900; font-size: 16px; padding: 6px 12px; border-radius: 8px; border: 2px solid #B9CA96;">FL</span>
-                    </td>
-                    <td style="padding-left: 14px;">
-                      <div style="color: #FFFFFF; font-size: 20px; font-weight: 800; letter-spacing: -0.5px;">FacultyLink</div>
-                      <div style="color: #DCE8BE; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Account Security &amp; Password Reset</div>
-                    </td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 32px;">
-                <h1 style="color: #556830; font-size: 20px; font-weight: 700; margin-top: 0; margin-bottom: 8px;">
-                  Password Reset Request
-                </h1>
-                <p style="color: #4B5563; font-size: 14px; line-height: 1.6; margin-top: 0; margin-bottom: 20px;">
-                  Hello <strong>${user.name}</strong>, we received a request to reset the password for your FacultyLink account (<strong>${user.email}</strong>). Enter the 6-digit security code below to choose a new password.
-                </p>
+    const mail = await sendMail({
+      to: user.email,
+      toName: user.name,
+      subject: "FacultyLink — Password Reset Security Code",
+      html,
+    });
 
-                <div style="text-align: center; margin-bottom: 24px;">
-                  <div style="font-size: 12px; color: #6B7280; margin-bottom: 8px;">Your 6-Digit Security Code (Expires in 15 minutes)</div>
-                  <div style="display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: 6px; color: #556830; background-color: #F4F7EC; padding: 12px 26px; border-radius: 10px; border: 1px dashed #8DA654;">
-                    ${resetCode}
-                  </div>
-                </div>
-
-                <div style="text-align: center; margin-bottom: 20px;">
-                  <a href="${loginUrl}" style="display: inline-block; background-color: #556830; color: #FFFFFF; font-size: 14px; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 10px;">
-                    Return to FacultyLink Sign In &rarr;
-                  </a>
-                </div>
-
-                <p style="color: #9CA3AF; font-size: 12px; line-height: 1.5; margin-bottom: 0;">
-                  If you did not request a password reset, you can safely ignore this email — your password will remain unchanged.
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td style="background-color: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 18px 32px; font-size: 11px; color: #64748B; text-align: center;">
-                <strong>FacultyLink Academic Support System</strong><br>
-                Integrated Academic Support Platform
-              </td>
-            </tr>
-          </table>
-        </body>
-      </html>
-    `;
-
-    console.log(`[AUTH] Password reset code generated for ${user.email}`);
-
-    // 0. SMTP relay (Brevo SMTP) via nodemailer
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_FROM_EMAIL) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT || 587),
-          secure: false,
-          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-        });
-        await transporter.sendMail({
-          from: `"${process.env.SMTP_FROM_NAME || "FacultyLink"}" <${process.env.SMTP_FROM_EMAIL}>`,
-          to: user.email,
-          subject: "FacultyLink — Password Reset Security Code",
-          html: emailHtml,
-        });
-        return NextResponse.json({
-          success: true,
-          service: "smtp",
-          email: user.email,
-          maskedEmail: maskEmail(user.email),
-          message: `A 6-digit security code was sent to ${maskEmail(user.email)}. Check your inbox (or spam folder).`,
-        });
-      } catch (smtpError: unknown) {
-        return NextResponse.json(
-          {
-            success: false,
-            service: "smtp",
-            message: `Could not send reset email: ${
-              smtpError instanceof Error ? smtpError.message : "SMTP error"
-            }`,
-          },
-          { status: 500 }
-        );
-      }
+    if (!mail.ok) {
+      return NextResponse.json(
+        { success: false, service: mail.service, message: mail.message || "Could not send the reset email." },
+        { status: 502 }
+      );
     }
 
-    // 1. Brevo HTTP API fallback
-    if (process.env.BREVO_API_KEY) {
-      const brevoResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: {
-          "api-key": process.env.BREVO_API_KEY,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          sender: {
-            name: process.env.BREVO_SENDER_NAME || "FacultyLink Academic Portal",
-            email: process.env.BREVO_SENDER_EMAIL || "facultylink.system@gmail.com",
-          },
-          to: [{ email: user.email, name: user.name }],
-          subject: "FacultyLink — Password Reset Security Code",
-          htmlContent: emailHtml,
-        }),
-      });
-      if (!brevoResponse.ok) {
-        const brevoData = await brevoResponse.json().catch(() => null);
-        return NextResponse.json(
-          {
-            success: false,
-            service: "brevo",
-            message: brevoData?.message || "Failed to send password reset email via Brevo.",
-          },
-          { status: 500 }
-        );
-      }
+    if (mail.service === "local-simulation") {
+      // Development only: no mail provider configured, so the code is shown on screen.
       return NextResponse.json({
         success: true,
-        service: "brevo",
+        service: mail.service,
         email: user.email,
         maskedEmail: maskEmail(user.email),
-        message: `A 6-digit security code was sent to ${maskEmail(user.email)}. Check your inbox (or spam folder).`,
+        message: `No email provider is configured (simulation mode). Your reset code is ${resetCode}.`,
       });
     }
 
-    // 2. Resend API fallback
-    if (process.env.RESEND_API_KEY) {
-      const resendResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: process.env.RESEND_FROM || "FacultyLink <onboarding@resend.dev>",
-          to: [user.email],
-          subject: "FacultyLink — Password Reset Security Code",
-          html: emailHtml,
-        }),
-      });
-      if (!resendResponse.ok) {
-        const resendData = await resendResponse.json().catch(() => null);
-        return NextResponse.json(
-          {
-            success: false,
-            service: "resend",
-            message: resendData?.message || "Failed to send password reset email via Resend.",
-          },
-          { status: 500 }
-        );
-      }
-      return NextResponse.json({
-        success: true,
-        service: "resend",
-        email: user.email,
-        maskedEmail: maskEmail(user.email),
-        message: `A 6-digit security code was sent to ${maskEmail(user.email)}. Check your inbox (or spam folder).`,
-      });
-    }
-
-    // 3. Local fallback if no mail provider is configured
     return NextResponse.json({
       success: true,
-      service: "local-simulation",
+      service: mail.service,
       email: user.email,
       maskedEmail: maskEmail(user.email),
-      message: `No email provider configured. Use this local reset code for ${maskEmail(user.email)}: ${resetCode}`,
+      message: `A 6-digit security code was sent to ${maskEmail(user.email)}. Check your inbox (or spam folder).`,
     });
   } catch (error: unknown) {
     return NextResponse.json(
-      {
-        success: false,
-        message: error instanceof Error ? error.message : "Could not process password reset request.",
-      },
+      { success: false, message: error instanceof Error ? error.message : "Could not process password reset request." },
       { status: 500 }
     );
   }
